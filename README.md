@@ -83,4 +83,4 @@ The standard FWSC and full BIN were rebuilt from the uploaded TEST22 source and 
 
 ## Source credits
 
-Resonate combines the Surface voice port, Mutable Instruments Rings and Elements, GP5-derived effects, fm1-base and the Felucca board support package. Component notices and provenance are included alongside the code. [Instrument notices](Source/licenses/) · [Platform credits and licensing](Source/base/LICENSING.md)
+Resonate combines a Qu-Bit Surface Inspired Implentation, Mutable Instruments Rings and Elements, Valeton GP5-Inspired  effects, fm1-base and the Felucca board support package. Component notices and provenance are included alongside the code. [Instrument notices](Source/licenses/) · [Platform credits and licensing](Source/base/LICENSING.md)
