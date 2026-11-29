@@ -1,7 +1,7 @@
 name = "Surface"
 id_prefix = "FM-1_15"
 usb_manufacturer = "FM1"
-usb_product = "Resonate Elements TEST22"
+usb_product = "Resonate Elements 1.0"
 ble = false
 target_math = true
 usb_audio_in = true

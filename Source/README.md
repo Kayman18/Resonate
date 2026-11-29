@@ -1,12 +1,12 @@
-# Resonate Elements TEST22 — FM1
+# Resonate Elements 1.0 — FM1
 
-TEST22 is the attached TEST21 Elements build with the Surface-line features from TEST27 to TEST32 added on top:
+1.0 is the attached TEST21 Elements build with the Surface-line features from TEST27 to TEST32 added on top:
 the ten GP5 delays, the larger panel layout, the sequencer, four LFOs with the new shapes,
 targets and synced rates, Global Tune, and settings that survive a power-off. **Nothing from TEST21 was taken
 out:** Elements, its optimisations and its sample bank are all still here, and the Elements output is still
 bit-identical to TEST20 (`tests/check-elements-exact.sh`).
 
-## What TEST22 adds to TEST21
+## What 1.0 adds to TEST21
 
 - **GP5 delays.** FX pressed a third time opens DELAY (mode, time, feedback, mix) and a fourth time DELAY 2
   (sync to the sequencer tempo, and Ring Echo's or Sweep Echo's own controls). Ten modes: Pure, Analog,
@@ -39,7 +39,7 @@ In their place:
 
 - **Boot** shows the platform's own name screen: "Resonate" and "Physical Modeling" in FONT_L on paper, for 1.5 s.
 - **The screen never blanks.** The GLO page's SCREEN SAVER row is gone; Global Tune moved up into its place and is
-  still on K2. The saved settings no longer carry a screen-saver time (their version is 2, so a TEST22 preview
+  still on K2. The saved settings no longer carry a screen-saver time (their version is 2, so a 1.0 preview
   build's saved settings are ignored once rather than misread).
 - FONT_L is linked again, so page-name overlays are full size.
 - `assets/harp-cutout.png` is still in the kit; the splash artwork and both generators are in the TEST21 and
@@ -75,7 +75,7 @@ The build uses 532,296 of 581,564 application bytes (49,268 free), 94,124 of 98,
   single-string presets 28 and 32.
 - **Hot loops in SRAM.** Both resonator kernels run from the FM1's executable
   SRAM (`.voice_hot`), out of the flash cache's way.
-- **TEST21S** (`Firmware/Resonate-Elements-TEST22S.fwsc`) is the same code with
+- **1.0S** (`Firmware/Resonate-Elements-1.0S.fwsc`) is the same code with
   CPU1 left out of both the effects and Elements — for A/B CPU comparison, or
   as a fallback if CPU1 ever misbehaves. Its output is also identical.
 
@@ -91,16 +91,16 @@ GLO, then SEL → CPU, and note CPU %, xruns and deadlines for each.
 
 ## Install: full M-Flasher BIN, FWSC for later updates
 
-- **Full installation:** use `Firmware/Resonate-Elements-TEST22-M-Flasher.bin`
+- **Full installation:** use `Firmware/Resonate-Elements-1.0-M-Flasher.bin`
   with M-Flasher. This is a complete **1,048,576-byte flash image**, containing
-  the Resonate TEST21 application and the matching Elements sample/table bank.
-- **Application updates:** use `Firmware/Resonate-Elements-TEST22.fwsc` with
+  the Resonate Elements 1.0 application and the matching Elements sample/table bank.
+- **Application updates:** use `Firmware/Resonate-Elements-1.0.fwsc` with
   the usual FM1 firmware updater once the matching Elements data is installed.
   The FWSC preserves that data; it does not install or replace the sample bank.
 - Choose presets 25–34, or ALGO = ELEMENTS. SEL opens the preset browser.
 
 No separate data-installer firmware is needed with the full M-Flasher image.
-If TEST20 is installed, its Elements data is identical: the TEST21 FWSC alone is
+If TEST20 is installed, its Elements data is identical: the 1.0 FWSC alone is
 enough.
 
 The full image was assembled from the published compatible wTABLES RC1 base
@@ -181,10 +181,10 @@ and DSP source are included; the toolchain is downloaded separately:
 bash base/tools/get_toolchain.sh /path/to/jieli
 export JIELI_TOOLCHAIN=/path/to/jieli/toolchain
 bash build.sh
-python3 tools/make_mflasher.py /path/to/compatible-1MiB-base.bin /path/to/Resonate-Elements-TEST22-M-Flasher.bin
+python3 tools/make_mflasher.py /path/to/compatible-1MiB-base.bin /path/to/Resonate-Elements-1.0-M-Flasher.bin
 ```
 
-Main output: `app/build/surface-0.22.0.fwsc`. `FX_SINGLE_CORE=1 bash build.sh` builds TEST22S.
+Main output: `app/build/surface-1.0.0.fwsc`. `FX_SINGLE_CORE=1 bash build.sh` builds 1.0S.
 The image builder writes the full M-Flasher BIN to the output path supplied.
 `python3 tools/prepare_elements_assets.py` regenerates the bank and mapped
 resource source from bundled original declarations/data. It preserves the
@@ -193,12 +193,12 @@ Host simulator: `bash build.sh --host` (a C/C++ compiler is also needed).
 
 ## Validation and hardware status
 
-TEST22 checks (logs in Validation/):
+1.0 checks (logs in Validation/):
 
 - `tests/check-elements-exact.sh` — **Elements output is bit-identical to TEST20** on every script, also with the
   resonator split moved at random every block, with CPU1 as a real thread under ThreadSanitizer (no races), and in
-  the TEST22S configuration. Two of the scripts (`elements-stress`, `elements-extra`) drove knobs on the ENV and LFO
-  pages that TEST22 moved, so the moves that no longer mean the same thing were taken out of them and their two
+  the 1.0S configuration. Two of the scripts (`elements-stress`, `elements-extra`) drove knobs on the ENV and LFO
+  pages that 1.0 moved, so the moves that no longer mean the same thing were taken out of them and their two
   hashes were recorded again from the unchanged TEST21 engine; the rest still compare against TEST20's.
 - `tests/check-effects.sh` — the chorus and reverb are still bit-identical to TEST18 over 60,000 randomised calls
   with the delay in the chain.

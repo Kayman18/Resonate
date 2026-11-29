@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the TEST22 updater package against the linked firmware and loader."""
+"""Verify the 1.0 updater package against the linked firmware and loader."""
 from pathlib import Path
 import struct
 import sys
@@ -12,11 +12,11 @@ build = root / "app/build"
 stem = "surface"
 app = (build / (stem+".bin")).read_bytes()
 loader = (build / "loader/ota.bin").read_bytes()
-raw = (build / (stem+"-0.22.0.fwsc")).read_bytes()
+raw = (build / (stem+"-1.0.0.fwsc")).read_bytes()
 raw_markers = raw[47:960:48]
 identity = "".join(chr((value - i - 1) & 255) for i, value in enumerate(raw_markers)
                    if value != 0x7d)
-assert identity == "FM-1_15002200", identity
+assert identity == "FM-1_15010000", identity
 logical = b"".join(raw[i:i+47] for i in range(0, 960, 48)) + raw[960:]
 header = bytearray(logical[:64])
 enc(header, 0, 64)

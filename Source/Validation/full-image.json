@@ -3,12 +3,11 @@
   "size_bytes": 1048576,
   "app_bytes": 532296,
   "assets_bytes": 282564,
-  "base_sha256": "0e6bfe64a0d2398d50eead185c4b7ae6a5c30e441e8c03b21876eb09c36b4f43",
-  "sha256": "9f18b8d2d9f0673cdb7b735285626b663b2021be78a7261f24add3b5f3ce92af",
+  "base_sha256": "c4ee0da0e4a0a08e17635c254d93d41ea1734da11ded04a056b35110e17d6572",
+  "sha256": "72fddf7947d2b425d99c73fcb220623127e55e0d922e20661a6cc4fb52952a58",
   "managed_ranges": [
     "0x4000..0x92FFF",
     "0x97000..0xDBFFF"
   ],
   "all_other_bytes_preserved_from_base": true
 }
-PASS full image: exact app/data, base preservation outside both managed ranges; invalid size, directory, boot, data CRC and overflows rejected
