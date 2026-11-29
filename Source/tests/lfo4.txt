@@ -1,0 +1,42 @@
+# Four LFOs: LFO steps through them, each keeps its own settings, presets reset them all.
+master 4096
+tap LFO
+expect page 2
+expect lfo_sel 0
+spin K3 10
+expect lfo_depth1 10
+expect lfo_depth2 0
+tap LFO
+expect lfo_sel 1
+spin K3 25
+expect lfo_depth2 25
+expect lfo_depth1 10
+tap LFO
+tap LFO
+expect lfo_sel 3
+spin K3 40
+expect lfo_depth4 40
+tap LFO
+expect lfo_sel 0
+expect lfo_depth1 10
+tap ENV
+tap LFO
+expect lfo_sel 0
+spin PRESET 1
+expect lfo_depth1 0
+expect lfo_depth2 0
+expect lfo_depth4 0
+# Shapes: 0 sine .. 3 square, 4 smooth random, 5..8 the Triple Sloth units and their sum
+tap LFO
+spin K2 20
+expect lfo_sel 1
+expect lfo_shape2 13
+spin K2 -20
+expect lfo_shape2 0
+spin K2 4
+spin K3 60
+spin K1 6
+wait 3000
+midi USB 90 48 64
+wait 500
+expect active_voices 1

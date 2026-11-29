@@ -1,0 +1,24 @@
+# HOME pressed again opens MODEL 2 (EXCITER, POSITION, LEVEL); HOME again returns. ENV keeps DARK and RELEASE only.
+master 4096
+tap HOME
+expect page 16
+spin K3 -20
+expect level 50
+tap HOME
+expect page 0
+tap ENV
+expect page 1
+spin K2 2
+expect release 2
+spin ALGO 1
+wait 100
+expect model 1
+tap HOME
+expect page 16
+spin K1 -100
+wait 100
+spin K2 7
+wait 100
+expect exciter 0
+expect position 42
+shot home2-rings.png

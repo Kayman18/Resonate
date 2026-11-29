@@ -1,0 +1,6 @@
+# Click watch: a running sequence on clean output must not trip the pop counter (it ignores note starts).
+master 4096
+tap PLAY
+wait 20000
+expect seq_running 1
+expect pops 0

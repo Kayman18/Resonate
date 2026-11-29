@@ -1,0 +1,128 @@
+master 4096
+tap FX
+spin K1 60
+spin K2 20
+wav chorus.wav
+midi USB 90 3c 64
+wait 350
+wavstop
+tap REC
+spin K1 -100
+spin K4 100
+tap ENV
+spin K2 1
+tap FX
+expect fx_model 0
+wav verb-0.wav
+midi USB 90 3c 64
+wait 140
+midi USB 80 3c 00
+wait 700
+expect active_voices 0
+wavstop
+tap REC
+spin K3 1
+expect fx_model 1
+wav verb-1.wav
+midi USB 90 3c 64
+wait 140
+midi USB 80 3c 00
+wait 700
+expect active_voices 0
+wavstop
+tap REC
+spin K3 1
+expect fx_model 2
+wav verb-2.wav
+midi USB 90 3c 64
+wait 140
+midi USB 80 3c 00
+wait 700
+expect active_voices 0
+wavstop
+tap REC
+spin K3 1
+expect fx_model 3
+wav verb-3.wav
+midi USB 90 3c 64
+wait 140
+midi USB 80 3c 00
+wait 700
+expect active_voices 0
+wavstop
+tap REC
+spin K3 1
+expect fx_model 4
+wav verb-4.wav
+midi USB 90 3c 64
+wait 140
+midi USB 80 3c 00
+wait 700
+expect active_voices 0
+wavstop
+tap REC
+spin K3 1
+expect fx_model 5
+wav verb-5.wav
+midi USB 90 3c 64
+wait 140
+midi USB 80 3c 00
+wait 700
+expect active_voices 0
+wavstop
+tap REC
+spin K3 1
+expect fx_model 6
+wav verb-6.wav
+midi USB 90 3c 64
+wait 140
+midi USB 80 3c 00
+wait 700
+expect active_voices 0
+wavstop
+tap REC
+spin K3 1
+expect fx_model 7
+wav verb-7.wav
+midi USB 90 3c 64
+wait 140
+midi USB 80 3c 00
+wait 700
+expect active_voices 0
+wavstop
+tap REC
+spin K3 1
+expect fx_model 8
+wav verb-8.wav
+midi USB 90 3c 64
+wait 140
+midi USB 80 3c 00
+wait 700
+expect active_voices 0
+wavstop
+tap REC
+spin K3 1
+expect fx_model 9
+wav verb-9.wav
+midi USB 90 3c 64
+wait 140
+midi USB 80 3c 00
+wait 700
+expect active_voices 0
+wavstop
+tap REC
+spin PRESET 4
+spin K1 40
+spin K4 -60
+wav combined.wav
+midi USB 90 3c 64
+midi USB 90 40 64
+midi USB 90 43 64
+midi USB 90 48 64
+wait 450
+expect active_voices 4
+wavstop
+tap REC
+wav panic.wav
+wait 250
+wavstop

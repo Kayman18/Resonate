@@ -1,0 +1,78 @@
+master 4096
+spin PRESET 16
+expect model 4
+tap EDIT
+shot mallet.png
+spin K1 -100
+spin K1 0
+wav mallet-0.wav
+midi USB 90 3c 64
+wait 800
+wavstop
+tap REC
+spin K1 -100
+spin K1 100
+wav mallet-100.wav
+midi USB 90 3c 64
+wait 800
+wavstop
+tap REC
+tap FX
+spin K1 35
+spin K4 30
+wav mallet-fx.wav
+midi USB 90 54 64
+midi TRS 90 58 64
+midi USB 90 5b 64
+key 18 down
+wait 400
+expect active_voices 4
+key 18 up
+wavstop
+tap REC
+expect active_voices 0
+spin K1 -100
+spin K4 -100
+spin PRESET 4
+expect model 5
+tap EDIT
+shot double.png
+spin K1 -100
+spin K1 0
+wav double-0.wav
+midi USB 90 3c 64
+wait 800
+wavstop
+tap REC
+spin K1 -100
+spin K1 50
+wav double-50.wav
+midi USB 90 3c 64
+wait 800
+wavstop
+tap REC
+spin K1 -100
+spin K1 100
+wav double-100.wav
+midi USB 90 3c 64
+wait 800
+wavstop
+tap REC
+tap FX
+spin K1 35
+spin K4 30
+wav double-fx.wav
+midi USB 90 54 64
+midi TRS 90 58 64
+midi USB 90 5b 64
+key 18 down
+wait 400
+expect active_voices 4
+key 18 up
+wavstop
+tap REC
+expect active_voices 0
+spin K1 -100
+spin K4 -100
+spin ALGO 2
+expect model 0

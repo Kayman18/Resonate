@@ -1,0 +1,40 @@
+master 4096
+tap EDIT
+shot model.png
+wav touch.wav
+key 7 down
+wait 250
+key 7 up
+wait 250
+wavstop
+tap ENV
+shot voice.png
+spin K1 1
+spin K2 1
+wav trs-duo-dark.wav
+midi TRS 90 3c 64
+wait 180
+midi TRS 90 43 64
+wait 400
+midi TRS b0 40 7f
+midi TRS 80 3c 00
+midi TRS 80 43 00
+wait 150
+midi TRS b0 40 00
+wait 120
+midi TRS b0 78 00
+wait 160
+wavstop
+tap SEL
+tap SEL
+shot cpu.png
+tap EDIT
+spin PRESET 4
+wav usb-modal.wav
+midi USB 90 3c 5f
+wait 400
+midi USB 90 3c 00
+wait 200
+wavstop
+expect dsp_faults 0
+expect budget_waits 0

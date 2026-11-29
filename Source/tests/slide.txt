@@ -1,0 +1,117 @@
+master 4096
+tap ENV
+tap OCT+
+wav slide.wav
+key 6 down
+wait 14
+key 7 down
+wait 14
+key 6 up
+key 8 down
+wait 14
+key 7 up
+key 9 down
+wait 14
+key 8 up
+key 10 down
+wait 14
+key 9 up
+key 11 down
+wait 14
+key 10 up
+key 12 down
+wait 14
+key 11 up
+key 13 down
+wait 14
+key 12 up
+key 14 down
+wait 14
+key 13 up
+key 15 down
+wait 14
+key 14 up
+key 16 down
+wait 14
+key 15 up
+key 17 down
+wait 14
+key 16 up
+key 18 down
+wait 14
+key 17 up
+key 19 down
+wait 14
+key 18 up
+key 20 down
+wait 14
+key 19 up
+key 21 down
+wait 14
+key 20 up
+key 20 down
+wait 14
+key 21 up
+key 19 down
+wait 14
+key 20 up
+key 18 down
+wait 14
+key 19 up
+key 17 down
+wait 14
+key 18 up
+key 16 down
+wait 14
+key 17 up
+key 15 down
+wait 14
+key 16 up
+key 14 down
+wait 14
+key 15 up
+key 13 down
+wait 14
+key 14 up
+key 12 down
+wait 14
+key 13 up
+key 11 down
+wait 14
+key 12 up
+key 10 down
+wait 14
+key 11 up
+key 9 down
+wait 14
+key 10 up
+key 8 down
+wait 14
+key 9 up
+key 7 down
+wait 14
+key 8 up
+key 6 down
+wait 14
+key 7 up
+key 6 up
+wavstop
+tap REC
+wait 1600
+expect active_voices 0
+expect dsp_faults 0
+expect budget_waits 0
+spin PRESET 34
+expect preset 0
+expect model 0
+spin ALGO -2
+expect model 5
+spin ALGO 2
+expect model 0
+tap ENV
+key 0 down
+key 1 down
+key 2 down
+key 3 down
+wait 100
+expect active_voices 4

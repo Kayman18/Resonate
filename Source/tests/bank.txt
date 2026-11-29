@@ -1,0 +1,323 @@
+master 4096
+splash
+shot splash.png
+tap SEL
+expect preset 0
+expect model 0
+expect fx_chorus 8
+expect fx_mix 11
+expect fx_model 0
+wav preset-1.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 1
+expect model 0
+expect fx_chorus 0
+expect fx_mix 15
+expect fx_model 1
+wav preset-2.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 2
+expect model 0
+expect fx_chorus 16
+expect fx_mix 16
+expect fx_model 5
+wav preset-3.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 3
+expect model 0
+expect fx_chorus 24
+expect fx_mix 28
+expect fx_model 9
+wav preset-4.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 4
+expect model 1
+expect fx_chorus 0
+expect fx_mix 13
+expect fx_model 1
+wav preset-5.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 5
+expect model 1
+expect fx_chorus 7
+expect fx_mix 22
+expect fx_model 2
+wav preset-6.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 6
+expect model 1
+expect fx_chorus 16
+expect fx_mix 20
+expect fx_model 4
+wav preset-7.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 7
+expect model 1
+expect fx_chorus 9
+expect fx_mix 32
+expect fx_model 3
+wav preset-8.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 8
+expect model 2
+expect fx_chorus 6
+expect fx_mix 12
+expect fx_model 1
+wav preset-9.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 9
+expect model 2
+expect fx_chorus 13
+expect fx_mix 18
+expect fx_model 0
+wav preset-10.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 10
+expect model 2
+expect fx_chorus 28
+expect fx_mix 29
+expect fx_model 8
+wav preset-11.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 11
+expect model 2
+expect fx_chorus 21
+expect fx_mix 26
+expect fx_model 9
+wav preset-12.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 12
+expect model 3
+expect fx_chorus 0
+expect fx_mix 10
+expect fx_model 1
+wav preset-13.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 13
+expect model 3
+expect fx_chorus 8
+expect fx_mix 15
+expect fx_model 6
+wav preset-14.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 14
+expect model 3
+expect fx_chorus 22
+expect fx_mix 19
+expect fx_model 7
+wav preset-15.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 15
+expect model 3
+expect fx_chorus 12
+expect fx_mix 20
+expect fx_model 2
+wav preset-16.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 16
+expect model 4
+expect fx_chorus 0
+expect fx_mix 9
+expect fx_model 1
+wav preset-17.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 17
+expect model 4
+expect fx_chorus 6
+expect fx_mix 16
+expect fx_model 0
+wav preset-18.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 18
+expect model 4
+expect fx_chorus 32
+expect fx_mix 18
+expect fx_model 5
+wait 90
+shot browser.png
+wav preset-19.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 19
+expect model 4
+expect fx_chorus 10
+expect fx_mix 24
+expect fx_model 3
+wav preset-20.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 20
+expect model 5
+expect fx_chorus 4
+expect fx_mix 11
+expect fx_model 1
+wav preset-21.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 21
+expect model 5
+expect fx_chorus 8
+expect fx_mix 18
+expect fx_model 0
+wav preset-22.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 22
+expect model 5
+expect fx_chorus 14
+expect fx_mix 19
+expect fx_model 4
+wav preset-23.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 1
+expect preset 23
+expect model 5
+expect fx_chorus 25
+expect fx_mix 26
+expect fx_model 9
+wav preset-24.wav
+midi USB 90 40 64
+wait 240
+midi USB 80 40 00
+wait 300
+wavstop
+tap REC
+spin K2 11
+expect preset 0
+spin K1 -2
+expect preset 20
+spin K1 2
+expect preset 0

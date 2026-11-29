@@ -1,0 +1,93 @@
+[
+  {
+    "test": "fm1-smoke",
+    "reference_exit": 0,
+    "new_exit": 0,
+    "wav_count": 3,
+    "different": []
+  },
+  {
+    "test": "four-voices",
+    "reference_exit": 0,
+    "new_exit": 0,
+    "wav_count": 2,
+    "different": []
+  },
+  {
+    "test": "high-notes",
+    "reference_exit": 0,
+    "new_exit": 0,
+    "wav_count": 3,
+    "different": []
+  },
+  {
+    "test": "idle-recovery",
+    "reference_exit": 0,
+    "new_exit": 0,
+    "wav_count": 6,
+    "different": []
+  },
+  {
+    "test": "lfo-chord",
+    "reference_exit": 0,
+    "new_exit": 0,
+    "wav_count": 1,
+    "different": []
+  },
+  {
+    "test": "new-resonators",
+    "reference_exit": 0,
+    "new_exit": 0,
+    "wav_count": 7,
+    "different": []
+  },
+  {
+    "test": "octave",
+    "reference_exit": 0,
+    "new_exit": 0,
+    "wav_count": 0,
+    "different": []
+  },
+  {
+    "test": "reserve-recovery",
+    "reference_exit": 0,
+    "new_exit": 0,
+    "wav_count": 1,
+    "different": []
+  },
+  {
+    "test": "rings",
+    "reference_exit": 0,
+    "new_exit": 0,
+    "wav_count": 6,
+    "different": []
+  },
+  {
+    "test": "slide",
+    "reference_exit": 0,
+    "new_exit": 0,
+    "wav_count": 1,
+    "different": []
+  },
+  {
+    "test": "two-voices-high",
+    "reference_exit": 0,
+    "new_exit": 0,
+    "wav_count": 2,
+    "different": []
+  },
+  {
+    "test": "bank",
+    "reference_exit": 0,
+    "new_exit": 0,
+    "wav_count": 24,
+    "different": []
+  },
+  {
+    "test": "effects",
+    "reference_exit": 0,
+    "new_exit": 0,
+    "wav_count": 13,
+    "different": []
+  }
+]

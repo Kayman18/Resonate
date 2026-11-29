@@ -1,0 +1,413 @@
+master 4096
+# TEST22: the ENV page's POSITION and LEVEL moved to HOME's second page and the LFO's target list grew, so the
+# Redundant HOME taps are gone too: in TEST22 HOME pressed on MODEL opens the second page.
+# moves that drove them are gone from this script and its golden hash was recorded again from TEST21's engine.
+spin PRESET 24
+expect model 6
+wav stress-00.wav
+midi USB 90 30 35
+wait 232
+midi USB 90 30 50
+wait 40
+midi USB 80 30 00
+wait 26
+turn K1 -3 25
+wait 141
+midi USB 80 30 00
+wait 347
+midi USB 90 6c 48
+wait 113
+turn K3 7 10
+wait 180
+turn K4 2 18
+wait 166
+turn K2 -2 17
+wait 84
+midi USB 80 6c 00
+wait 405
+midi USB 90 48 3b
+wait 236
+turn K1 -5 19
+wait 76
+turn K1 -11 24
+wait 91
+tap FX
+wait 173
+midi USB e0 15 27
+wait 183
+midi USB 80 48 00
+wait 190
+midi USB b0 40 00
+midi USB e0 00 40
+wait 400
+wavstop
+tap HOME
+spin PRESET 1
+wav stress-01.wav
+midi USB 90 60 28
+wait 102
+midi USB b0 40 7f
+wait 196
+wait 129
+turn K1 -9 17
+wait 131
+turn K2 -2 23
+wait 20
+midi USB 90 54 50
+wait 40
+midi USB 80 54 00
+wait 192
+midi USB 80 60 00
+wait 423
+midi USB 90 60 4e
+wait 195
+midi USB 90 30 50
+wait 40
+midi USB 80 30 00
+wait 50
+midi USB b0 40 00
+wait 23
+midi USB 80 60 00
+wait 87
+midi USB 90 24 1f
+wait 145
+turn K3 -1 17
+wait 76
+turn K1 -1 38
+wait 54
+midi USB b0 40 7f
+wait 127
+turn K4 -4 20
+wait 70
+midi USB 80 24 00
+wait 489
+midi USB b0 40 00
+midi USB e0 00 40
+wait 400
+wavstop
+spin PRESET 1
+wav stress-02.wav
+midi USB 90 3c 20
+wait 137
+turn K2 -8 36
+wait 20
+turn K3 2 23
+wait 72
+turn K3 -11 11
+wait 21
+midi USB 80 3c 00
+wait 191
+midi USB 90 18 45
+wait 155
+turn K4 -2 35
+wait 74
+midi USB b0 40 7f
+wait 199
+midi USB e0 75 11
+wait 160
+turn K3 -3 22
+wait 95
+midi USB 80 18 00
+wait 361
+midi USB 90 24 14
+wait 70
+midi USB e0 7a 67
+wait 196
+turn K3 8 8
+wait 187
+wait 116
+midi USB 80 24 00
+wait 489
+midi USB b0 40 00
+midi USB e0 00 40
+wait 400
+wavstop
+spin PRESET 1
+wav stress-03.wav
+midi USB 90 60 46
+wait 125
+midi USB 90 6c 50
+wait 40
+midi USB 80 6c 00
+wait 43
+turn K4 4 17
+wait 94
+midi USB 80 60 00
+wait 280
+midi USB 90 54 44
+wait 112
+turn K1 1 12
+wait 142
+turn K2 12 5
+wait 55
+midi USB 80 54 00
+wait 398
+midi USB 90 54 40
+wait 195
+tap LFO
+wait 154
+wait 199
+midi USB b0 40 00
+wait 178
+midi USB 80 54 00
+wait 441
+midi USB b0 40 00
+midi USB e0 00 40
+wait 400
+wavstop
+tap HOME
+spin PRESET 1
+wav stress-04.wav
+midi USB 90 24 67
+wait 186
+turn K2 11 20
+wait 144
+tap FX
+wait 180
+midi USB b0 40 7f
+wait 183
+midi USB e0 46 1f
+wait 88
+midi USB 80 24 00
+wait 380
+midi USB 90 18 57
+wait 108
+turn K3 11 16
+wait 54
+tap EDIT
+wait 165
+turn K1 -6 22
+wait 82
+midi USB b0 40 00
+wait 41
+midi USB 80 18 00
+wait 124
+midi USB 90 48 35
+wait 84
+turn K1 1 37
+wait 31
+turn K4 -11 13
+wait 200
+turn K4 -8 33
+wait 195
+midi USB 80 48 00
+wait 448
+midi USB b0 40 00
+midi USB e0 00 40
+wait 400
+wavstop
+spin PRESET 1
+wav stress-05.wav
+midi USB 90 6c 7e
+wait 99
+turn K3 -4 33
+wait 122
+turn K3 -4 18
+wait 98
+midi USB 90 3c 50
+wait 40
+midi USB 80 3c 00
+wait 149
+midi USB 80 6c 00
+wait 197
+midi USB 90 60 50
+wait 84
+turn K2 5 14
+wait 22
+turn K4 -5 37
+wait 52
+turn K2 -2 22
+wait 126
+turn K1 -10 33
+wait 133
+midi USB 80 60 00
+wait 258
+midi USB 90 18 6f
+wait 235
+midi USB 90 24 50
+wait 40
+midi USB 80 24 00
+wait 147
+midi USB e0 2f 4c
+wait 60
+turn K3 -2 11
+wait 160
+midi USB 80 18 00
+wait 404
+midi USB b0 40 00
+midi USB e0 00 40
+wait 400
+wavstop
+spin PRESET 1
+wav stress-06.wav
+midi USB 90 6c 4b
+wait 145
+turn K2 -8 10
+wait 149
+wait 85
+midi USB e0 25 43
+wait 98
+midi USB 80 6c 00
+wait 323
+midi USB 90 60 65
+wait 293
+turn K3 -1 16
+wait 60
+turn K1 7 7
+wait 20
+midi USB 80 60 00
+wait 358
+midi USB 90 3c 45
+wait 198
+tap LFO
+wait 198
+midi USB 90 48 50
+wait 40
+midi USB 80 48 00
+wait 104
+tap ENV
+wait 58
+turn K1 -6 16
+wait 189
+turn K2 1 12
+wait 33
+midi USB 80 3c 00
+wait 164
+midi USB b0 40 00
+midi USB e0 00 40
+wait 400
+wavstop
+tap HOME
+spin PRESET 1
+wav stress-07.wav
+midi USB 90 60 54
+wait 222
+turn K3 -6 8
+wait 22
+midi USB 90 6c 50
+wait 40
+midi USB 80 6c 00
+wait 65
+midi USB 90 3c 50
+wait 40
+midi USB 80 3c 00
+wait 160
+midi USB b0 40 00
+wait 52
+tap FX
+wait 45
+midi USB 80 60 00
+wait 137
+midi USB 90 48 7c
+wait 179
+midi USB 90 24 50
+wait 40
+midi USB 80 24 00
+wait 59
+tap HOME
+wait 59
+turn K3 6 6
+wait 86
+midi USB 80 48 00
+wait 417
+midi USB 90 18 4d
+wait 60
+midi USB e0 2b 78
+wait 136
+midi USB e0 1e 0d
+wait 26
+midi USB b0 40 7f
+wait 25
+turn K3 5 34
+wait 179
+midi USB 80 18 00
+wait 193
+midi USB b0 40 00
+midi USB e0 00 40
+wait 400
+wavstop
+spin PRESET 1
+wav stress-08.wav
+midi USB 90 24 7c
+wait 269
+midi USB 90 24 50
+wait 40
+midi USB 80 24 00
+wait 26
+midi USB b0 40 7f
+wait 86
+midi USB e0 23 11
+wait 193
+midi USB b0 40 00
+wait 46
+turn K1 9 6
+wait 23
+midi USB 80 24 00
+wait 401
+midi USB 90 24 5c
+wait 274
+midi USB 90 3c 50
+wait 40
+midi USB 80 3c 00
+wait 135
+turn K3 -12 38
+wait 50
+midi USB 80 24 00
+wait 416
+midi USB 90 24 33
+wait 275
+turn K4 1 7
+wait 187
+turn K2 -10 38
+wait 179
+turn K2 -4 23
+wait 30
+tap FX
+wait 168
+midi USB 80 24 00
+wait 475
+midi USB b0 40 00
+midi USB e0 00 40
+wait 400
+wavstop
+tap HOME
+spin PRESET 1
+wav stress-09.wav
+midi USB 90 6c 71
+wait 140
+turn K3 -6 17
+wait 92
+midi USB e0 5b 25
+wait 172
+turn K2 -4 21
+wait 65
+turn K1 -4 11
+wait 141
+turn K3 -1 32
+wait 83
+midi USB 80 6c 00
+wait 195
+midi USB 90 54 3b
+wait 122
+turn K1 -4 18
+wait 147
+turn K3 -8 39
+wait 122
+midi USB b0 40 7f
+wait 56
+turn K1 12 21
+wait 20
+midi USB 80 54 00
+wait 105
+midi USB 90 6c 19
+wait 117
+turn K1 -2 19
+wait 119
+turn K3 -5 40
+wait 91
+midi USB 80 6c 00
+wait 210
+midi USB b0 40 00
+midi USB e0 00 40
+wait 400
+wavstop

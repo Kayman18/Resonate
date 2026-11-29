@@ -1,0 +1,18 @@
+CPU1 as a pthread (tests/fx-reference/host_dc_pthread.cpp), gcc -fsanitize=thread, DC_JITTER=1 random CPU1 start delays
+elements-extra: EL_HASH 9b925ad7c7b73b57 chunks 137882 ThreadSanitizer warnings: 0
+CPU1JOB job 42192
+CPU1JOB job 27958
+elements-stress: EL_HASH 081425c37f01a21e chunks 59704 ThreadSanitizer warnings: 0
+CPU1JOB job 11820
+CPU1JOB job 9776
+f3: EL_HASH 9b925ad7c7b73b57 chunks 137882 ThreadSanitizer warnings: 0
+CPU1JOB job 56106
+CPU1JOB job 27958
+f9: EL_HASH 9b925ad7c7b73b57 chunks 137882 ThreadSanitizer warnings: 0
+CPU1JOB job 56130
+CPU1JOB job 27958
+(f3/f9: elements-extra with EL_SPLIT_FUZZ=3/9 as well)
+Expected: elements-extra 9b925ad7c7b73b57, elements-stress 081425c37f01a21e (TEST20)
+final-source elements-extra (split fuzz 5, jitter): EL_HASH 9b925ad7c7b73b57 chunks 137882 TSan warnings: 0
+final-source elements-stress (split fuzz 5, jitter): EL_HASH 081425c37f01a21e chunks 59704 TSan warnings: 0
+final-source elements-presets (split fuzz 5, jitter): EL_HASH 6813dd8a9ccc1cf6 chunks 32119 TSan warnings: 0

@@ -1,0 +1,245 @@
+# Every LFO target (TONE DECAY STRIKE MODEL DARK RELEASE LEVEL; Rings: .. EXCITER POSITION) at full depth, on the Surface model and
+# on two Rings models: the model never leaves its engine, and the Surface model keeps its two notes sounding.
+master 4096
+tap LFO
+spin K1 -30
+spin K1 16
+spin K3 100
+tap HOME
+spin ALGO 0
+wait 100
+expect model 0
+tap LFO
+spin K2 -20
+spin K2 4
+spin K4 -10
+spin K4 0
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 0
+expect active_voices 2
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 1
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 0
+expect active_voices 2
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 2
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 0
+expect active_voices 2
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 3
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 0
+expect active_voices 2
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 4
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 0
+expect active_voices 2
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 5
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 0
+expect active_voices 2
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 6
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 0
+expect active_voices 2
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K2 1
+spin K1 -4
+midi USB 90 3c 64
+wait 500
+expect model 0
+midi USB b0 78 00
+wait 100
+tap HOME
+spin ALGO 1
+wait 100
+expect model 1
+tap LFO
+spin K2 -20
+spin K2 4
+spin K4 -10
+spin K4 0
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 1
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 1
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 1
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 2
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 1
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 3
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 1
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 4
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 1
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 5
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 1
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 6
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 1
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K2 1
+spin K1 -4
+midi USB 90 3c 64
+wait 500
+expect model 1
+midi USB b0 78 00
+wait 100
+tap HOME
+spin ALGO 1
+wait 100
+expect model 2
+tap LFO
+spin K2 -20
+spin K2 4
+spin K4 -10
+spin K4 0
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 2
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 1
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 2
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 2
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 2
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 3
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 2
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 4
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 2
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 5
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 2
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K4 -10
+spin K4 6
+midi USB 90 3c 64
+midi USB 90 43 64
+wait 600
+expect model 2
+midi USB 80 3c 00
+midi USB 80 43 00
+wait 100
+spin K2 1
+spin K1 -4
+midi USB 90 3c 64
+wait 500
+expect model 2
+midi USB b0 78 00
+wait 100

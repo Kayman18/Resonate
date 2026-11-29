@@ -1,0 +1,41 @@
+In file included from /tmp/elements-exact/base/lib/touch.c:6,
+                 from /tmp/elements-exact/base/host/plat_host.c:496:
+/tmp/elements-exact/base/lib/sense.c: In function ‘sense_pressure’:
+/tmp/elements-exact/base/lib/sense.c:228:33: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+  228 |         rel = k->dland > k->d ? k->dland - k->d : 0u;
+      |                                 ^~~~~~~~~~~~~~~
+/tmp/elements-exact/base/lib/sense.c:231:34: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+  231 |         rel = k->v > k->floor_ ? k->v - k->floor_ : 0u;
+      |                                  ^~~~~~~~~~~~~~~~
+In file included from /tmp/elements-exact/app/app.c:518,
+                 from /tmp/elements-exact/base/host/plat_host.c:501:
+/tmp/elements-exact/app/panel_ui.h: In function ‘app_frame’:
+/tmp/elements-exact/app/panel_ui.h:275:70: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+  275 |         const int display = page == PAGE_VOICE && i == 2 && !rings ? (int)surface_release_ms(raw) : raw + (page == PAGE_VOICE && i == 1);
+      |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ok   elements-presets split-fuzz=0 6813dd8a9ccc1cf6 32119
+ok   elements-presets split-fuzz=1 6813dd8a9ccc1cf6 32119
+ok   elements-presets split-fuzz=2 6813dd8a9ccc1cf6 32119
+ok   elements-presets split-fuzz=3 6813dd8a9ccc1cf6 32119
+ok   elements-presets split-fuzz=4 6813dd8a9ccc1cf6 32119
+ok   elements split-fuzz=0 8a9759fca6efb042 14538
+ok   elements split-fuzz=1 8a9759fca6efb042 14538
+ok   elements split-fuzz=2 8a9759fca6efb042 14538
+ok   elements split-fuzz=3 8a9759fca6efb042 14538
+ok   elements split-fuzz=4 8a9759fca6efb042 14538
+ok   usb-midi split-fuzz=0 0bd7ef32797bf441 419
+ok   usb-midi split-fuzz=1 0bd7ef32797bf441 419
+ok   usb-midi split-fuzz=2 0bd7ef32797bf441 419
+ok   usb-midi split-fuzz=3 0bd7ef32797bf441 419
+ok   usb-midi split-fuzz=4 0bd7ef32797bf441 419
+ok   elements-stress split-fuzz=0 081425c37f01a21e 59704
+ok   elements-stress split-fuzz=1 081425c37f01a21e 59704
+ok   elements-stress split-fuzz=2 081425c37f01a21e 59704
+ok   elements-stress split-fuzz=3 081425c37f01a21e 59704
+ok   elements-stress split-fuzz=4 081425c37f01a21e 59704
+ok   elements-extra split-fuzz=0 9b925ad7c7b73b57 137882
+ok   elements-extra split-fuzz=1 9b925ad7c7b73b57 137882
+ok   elements-extra split-fuzz=2 9b925ad7c7b73b57 137882
+ok   elements-extra split-fuzz=3 9b925ad7c7b73b57 137882
+ok   elements-extra split-fuzz=4 9b925ad7c7b73b57 137882
+Elements output bit-identical to TEST20.

@@ -1,0 +1,209 @@
+In file included from engine/rings_surface.cpp:8:
+In file included from app/vendor/rings/elements/dsp/voice.h:44:
+In file included from app/vendor/rings/elements/dsp/fx/diffuser.h:34:
+app/vendor/rings/elements/dsp/fx/fx_engine.h:168:7: warning: unused typedef '__static_assertion_test_at_line_168' [-Wunused-local-typedef]
+      STATIC_ASSERT(D::base + D::length <= size, delay_memory_full);
+      ^
+app/vendor/rings/stmlib/stmlib.h:58:90: note: expanded from macro 'STATIC_ASSERT'
+  typedef impl::StaticAssertionTest<sizeof(JOIN(__static_assertion_at_line_, __LINE__))> JOIN(__static_assertion_test_at_line_, __LINE__)
+                                                                                         ^
+app/vendor/rings/stmlib/stmlib.h:49:27: note: expanded from macro 'JOIN'
+#define JOIN(lhs, rhs)    JOIN_1(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:50:27: note: expanded from macro 'JOIN_1'
+#define JOIN_1(lhs, rhs)  JOIN_2(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:51:27: note: expanded from macro 'JOIN_2'
+#define JOIN_2(lhs, rhs)  lhs##rhs
+                          ^
+<scratch space>:51:1: note: expanded from here
+__static_assertion_test_at_line_168
+^
+In file included from engine/rings_surface.cpp:8:
+In file included from app/vendor/rings/elements/dsp/voice.h:44:
+In file included from app/vendor/rings/elements/dsp/fx/diffuser.h:34:
+app/vendor/rings/elements/dsp/fx/fx_engine.h:196:7: warning: unused typedef '__static_assertion_test_at_line_196' [-Wunused-local-typedef]
+      STATIC_ASSERT(D::base + D::length <= size, delay_memory_full);
+      ^
+app/vendor/rings/stmlib/stmlib.h:58:90: note: expanded from macro 'STATIC_ASSERT'
+  typedef impl::StaticAssertionTest<sizeof(JOIN(__static_assertion_at_line_, __LINE__))> JOIN(__static_assertion_test_at_line_, __LINE__)
+                                                                                         ^
+app/vendor/rings/stmlib/stmlib.h:49:27: note: expanded from macro 'JOIN'
+#define JOIN(lhs, rhs)    JOIN_1(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:50:27: note: expanded from macro 'JOIN_1'
+#define JOIN_1(lhs, rhs)  JOIN_2(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:51:27: note: expanded from macro 'JOIN_2'
+#define JOIN_2(lhs, rhs)  lhs##rhs
+                          ^
+<scratch space>:61:1: note: expanded from here
+__static_assertion_test_at_line_196
+^
+In file included from engine/rings_surface.cpp:8:
+In file included from app/vendor/rings/elements/dsp/voice.h:44:
+In file included from app/vendor/rings/elements/dsp/fx/diffuser.h:34:
+app/vendor/rings/elements/dsp/fx/fx_engine.h:225:7: warning: unused typedef '__static_assertion_test_at_line_225' [-Wunused-local-typedef]
+      STATIC_ASSERT(D::base + D::length <= size, delay_memory_full);
+      ^
+app/vendor/rings/stmlib/stmlib.h:58:90: note: expanded from macro 'STATIC_ASSERT'
+  typedef impl::StaticAssertionTest<sizeof(JOIN(__static_assertion_at_line_, __LINE__))> JOIN(__static_assertion_test_at_line_, __LINE__)
+                                                                                         ^
+app/vendor/rings/stmlib/stmlib.h:49:27: note: expanded from macro 'JOIN'
+#define JOIN(lhs, rhs)    JOIN_1(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:50:27: note: expanded from macro 'JOIN_1'
+#define JOIN_1(lhs, rhs)  JOIN_2(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:51:27: note: expanded from macro 'JOIN_2'
+#define JOIN_2(lhs, rhs)  lhs##rhs
+                          ^
+<scratch space>:71:1: note: expanded from here
+__static_assertion_test_at_line_225
+^
+In file included from engine/rings_surface.cpp:8:
+In file included from app/vendor/rings/elements/dsp/voice.h:44:
+In file included from app/vendor/rings/elements/dsp/fx/diffuser.h:34:
+app/vendor/rings/elements/dsp/fx/fx_engine.h:239:7: warning: unused typedef '__static_assertion_test_at_line_239' [-Wunused-local-typedef]
+      STATIC_ASSERT(D::base + D::length <= size, delay_memory_full);
+      ^
+app/vendor/rings/stmlib/stmlib.h:58:90: note: expanded from macro 'STATIC_ASSERT'
+  typedef impl::StaticAssertionTest<sizeof(JOIN(__static_assertion_at_line_, __LINE__))> JOIN(__static_assertion_test_at_line_, __LINE__)
+                                                                                         ^
+app/vendor/rings/stmlib/stmlib.h:49:27: note: expanded from macro 'JOIN'
+#define JOIN(lhs, rhs)    JOIN_1(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:50:27: note: expanded from macro 'JOIN_1'
+#define JOIN_1(lhs, rhs)  JOIN_2(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:51:27: note: expanded from macro 'JOIN_2'
+#define JOIN_2(lhs, rhs)  lhs##rhs
+                          ^
+<scratch space>:84:1: note: expanded from here
+__static_assertion_test_at_line_239
+^
+4 warnings generated.
+In file included from app/vendor/rings/elements/dsp/voice.cc:29:
+In file included from app/vendor/rings/elements/dsp/voice.h:44:
+In file included from app/vendor/rings/elements/dsp/fx/diffuser.h:34:
+app/vendor/rings/elements/dsp/fx/fx_engine.h:168:7: warning: unused typedef '__static_assertion_test_at_line_168' [-Wunused-local-typedef]
+      STATIC_ASSERT(D::base + D::length <= size, delay_memory_full);
+      ^
+app/vendor/rings/stmlib/stmlib.h:58:90: note: expanded from macro 'STATIC_ASSERT'
+  typedef impl::StaticAssertionTest<sizeof(JOIN(__static_assertion_at_line_, __LINE__))> JOIN(__static_assertion_test_at_line_, __LINE__)
+                                                                                         ^
+app/vendor/rings/stmlib/stmlib.h:49:27: note: expanded from macro 'JOIN'
+#define JOIN(lhs, rhs)    JOIN_1(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:50:27: note: expanded from macro 'JOIN_1'
+#define JOIN_1(lhs, rhs)  JOIN_2(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:51:27: note: expanded from macro 'JOIN_2'
+#define JOIN_2(lhs, rhs)  lhs##rhs
+                          ^
+<scratch space>:51:1: note: expanded from here
+__static_assertion_test_at_line_168
+^
+In file included from app/vendor/rings/elements/dsp/voice.cc:29:
+In file included from app/vendor/rings/elements/dsp/voice.h:44:
+In file included from app/vendor/rings/elements/dsp/fx/diffuser.h:34:
+app/vendor/rings/elements/dsp/fx/fx_engine.h:196:7: warning: unused typedef '__static_assertion_test_at_line_196' [-Wunused-local-typedef]
+      STATIC_ASSERT(D::base + D::length <= size, delay_memory_full);
+      ^
+app/vendor/rings/stmlib/stmlib.h:58:90: note: expanded from macro 'STATIC_ASSERT'
+  typedef impl::StaticAssertionTest<sizeof(JOIN(__static_assertion_at_line_, __LINE__))> JOIN(__static_assertion_test_at_line_, __LINE__)
+                                                                                         ^
+app/vendor/rings/stmlib/stmlib.h:49:27: note: expanded from macro 'JOIN'
+#define JOIN(lhs, rhs)    JOIN_1(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:50:27: note: expanded from macro 'JOIN_1'
+#define JOIN_1(lhs, rhs)  JOIN_2(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:51:27: note: expanded from macro 'JOIN_2'
+#define JOIN_2(lhs, rhs)  lhs##rhs
+                          ^
+<scratch space>:61:1: note: expanded from here
+__static_assertion_test_at_line_196
+^
+In file included from app/vendor/rings/elements/dsp/voice.cc:29:
+In file included from app/vendor/rings/elements/dsp/voice.h:44:
+In file included from app/vendor/rings/elements/dsp/fx/diffuser.h:34:
+app/vendor/rings/elements/dsp/fx/fx_engine.h:225:7: warning: unused typedef '__static_assertion_test_at_line_225' [-Wunused-local-typedef]
+      STATIC_ASSERT(D::base + D::length <= size, delay_memory_full);
+      ^
+app/vendor/rings/stmlib/stmlib.h:58:90: note: expanded from macro 'STATIC_ASSERT'
+  typedef impl::StaticAssertionTest<sizeof(JOIN(__static_assertion_at_line_, __LINE__))> JOIN(__static_assertion_test_at_line_, __LINE__)
+                                                                                         ^
+app/vendor/rings/stmlib/stmlib.h:49:27: note: expanded from macro 'JOIN'
+#define JOIN(lhs, rhs)    JOIN_1(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:50:27: note: expanded from macro 'JOIN_1'
+#define JOIN_1(lhs, rhs)  JOIN_2(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:51:27: note: expanded from macro 'JOIN_2'
+#define JOIN_2(lhs, rhs)  lhs##rhs
+                          ^
+<scratch space>:71:1: note: expanded from here
+__static_assertion_test_at_line_225
+^
+In file included from app/vendor/rings/elements/dsp/voice.cc:29:
+In file included from app/vendor/rings/elements/dsp/voice.h:44:
+In file included from app/vendor/rings/elements/dsp/fx/diffuser.h:34:
+app/vendor/rings/elements/dsp/fx/fx_engine.h:239:7: warning: unused typedef '__static_assertion_test_at_line_239' [-Wunused-local-typedef]
+      STATIC_ASSERT(D::base + D::length <= size, delay_memory_full);
+      ^
+app/vendor/rings/stmlib/stmlib.h:58:90: note: expanded from macro 'STATIC_ASSERT'
+  typedef impl::StaticAssertionTest<sizeof(JOIN(__static_assertion_at_line_, __LINE__))> JOIN(__static_assertion_test_at_line_, __LINE__)
+                                                                                         ^
+app/vendor/rings/stmlib/stmlib.h:49:27: note: expanded from macro 'JOIN'
+#define JOIN(lhs, rhs)    JOIN_1(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:50:27: note: expanded from macro 'JOIN_1'
+#define JOIN_1(lhs, rhs)  JOIN_2(lhs, rhs)
+                          ^
+app/vendor/rings/stmlib/stmlib.h:51:27: note: expanded from macro 'JOIN_2'
+#define JOIN_2(lhs, rhs)  lhs##rhs
+                          ^
+<scratch space>:84:1: note: expanded from here
+__static_assertion_test_at_line_239
+^
+4 warnings generated.
+engine/generated/Part05.cpp:287:1: warning: unused label 'L80034a4' [-Wunused-label]
+L80034a4: {TRACE(0x80034a4);f[14]=1.0f;goto L80034a8;} // vmov.f32 s14, #1.000000e+00
+^~~~~~~~~~
+engine/generated/Part05.cpp:375:1: warning: unused label 'L80035f4' [-Wunused-label]
+L80035f4: {TRACE(0x80035f4);r[3] = nz(0u);goto L80035f6;} // movs r3, #0
+^~~~~~~~~~
+engine/generated/Part05.cpp:347:1: warning: unused label 'L8003596' [-Wunused-label]
+L8003596: {TRACE(0x8003596);r[3] = nz(0u);goto L8003598;} // movs r3, #0
+^~~~~~~~~~
+engine/generated/Part05.cpp:291:1: warning: unused label 'L80034b4' [-Wunused-label]
+L80034b4: {TRACE(0x80034b4);f[14]=1.0f;goto L80034b8;} // vmov.f32 s14, #1.000000e+00
+^~~~~~~~~~
+4 warnings generated.
+engine/generated/Part06.cpp:247:1: warning: unused label 'L8003916' [-Wunused-label]
+L8003916: {TRACE(0x8003916);f[12]=(f[14]*f[14]);goto L800391a;} // vmul.f32 s12, s14, s14
+^~~~~~~~~~
+engine/generated/Part06.cpp:209:1: warning: unused label 'L800386c' [-Wunused-label]
+L800386c: {TRACE(0x800386c);{uint32_t ad=134232176u+(20);s[12]=read<uint32_t>(ad);}goto L8003870;} // vldr s12, [pc, #0x14]
+^~~~~~~~~~
+engine/generated/Part06.cpp:105:1: warning: unused label 'L800370c' [-Wunused-label]
+L800370c: {TRACE(0x800370c);r[9] = r[2];goto L800370e;} // mov sb, r2
+^~~~~~~~~~
+3 warnings generated.
+engine/generated/Part07.cpp:37:1: warning: unused label 'L80098dc' [-Wunused-label]
+L80098dc: {TRACE(0x80098dc);goto L8009f40;} // b.w #0x8009f40
+^~~~~~~~~~
+1 warning generated.
+assets: pinned generated font and word headers
+loader: image 8236 B at 0x1c0a800, bss end 0x1c0f520
+loader: ota.bin 6952 B
+  ok    .ram_text: 929 insns, no calls
+  ok    no 64-bit multiply inlined beside a load
+  ok    Surface translated DSP uses software double helpers: ['__adddf3', '__cmpdf2', '__divdf3', '__eqdf2', '__extendsfdf2', '__gedf2']
+  ok    image 543756 B; RAM .data+.bss 79452 B of 98304; pool 303168 B of 344064
+  ok    register access: felucca-bsp only (device/, include/ and the app clean)
+parts    USB audio in, USB audio out, velocity and pressure  (not built in: Bluetooth MIDI, Bluetooth MIDI devices, WiFi)
+app      /workspace/scratch/b80c88ae52af/Resonate-Elements-TEST20/app/build/surface.bin  543756 B
+loader   /workspace/scratch/b80c88ae52af/Resonate-Elements-TEST20/app/build/loader/ota.bin  6952 B
+package  /workspace/scratch/b80c88ae52af/Resonate-Elements-TEST20/app/build/surface-0.20.0.fwsc  610108 B, identity FM-1_15002000

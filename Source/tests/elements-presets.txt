@@ -1,0 +1,137 @@
+master 4096
+spin PRESET 24
+expect model 6
+expect fx_mix 0
+expect fx_chorus 0
+wav elements-preset-01.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect model 6
+expect fx_mix 0
+expect fx_chorus 0
+wav elements-preset-02.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect model 6
+expect fx_mix 0
+expect fx_chorus 0
+wav elements-preset-03.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect model 6
+expect fx_mix 0
+expect fx_chorus 0
+wav elements-preset-04.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect model 6
+expect fx_mix 0
+expect fx_chorus 0
+wav elements-preset-05.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect model 6
+expect fx_mix 0
+expect fx_chorus 0
+wav elements-preset-06.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect model 6
+expect fx_mix 0
+expect fx_chorus 0
+wav elements-preset-07.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect model 6
+expect fx_mix 0
+expect fx_chorus 0
+wav elements-preset-08.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect model 6
+expect fx_mix 0
+expect fx_chorus 0
+wav elements-preset-09.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect model 6
+expect fx_mix 0
+expect fx_chorus 0
+wav elements-preset-10.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+tap REC
+wait 70
+expect active_voices 0
+tap SEL
+shot elements-bank-last.png
+spin K2 -1
+tap SEL
+tap SEL
+shot elements-cpu.png

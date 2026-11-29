@@ -1,0 +1,6 @@
+FM-1_15002000: updater CRCs, application CRCs, loader and 543756 linked app bytes verified
+PASS full image: exact app/data, base preservation outside both managed ranges; invalid size, directory, boot, data CRC and overflows rejected
+PASS full-image source base matches published wTABLES RC1 SHA256
+PASS 13 existing regression scripts and 69 identical WAVs; ten dry Elements presets (application unchanged)
+PASS MIDI/audio descriptors and panel MIDI output (application unchanged)
+NOT TESTED: physical M-Flasher installation, FM1 CPU headroom or live USB streaming

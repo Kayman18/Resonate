@@ -1,0 +1,30 @@
+master 4096
+tap ENV
+wait 1000
+expect page 1
+press OCT-
+press OCT+
+wait 200
+expect update_hold 1
+expect update_shown 5
+shot uboot-5.png
+wait 1000
+expect update_shown 4
+wait 1000
+expect update_shown 3
+shot uboot-3.png
+wait 1000
+expect update_shown 2
+wait 1000
+expect update_shown 1
+shot uboot-1.png
+release OCT-
+release OCT+
+wait 400
+expect update_hold 0
+expect page 1
+shot uboot-cancelled.png
+press OCT-
+press OCT+
+wait 6000
+shot uboot-now.png

@@ -1,0 +1,20 @@
+Clean build of Source/ (JieLi pi32v2 toolchain 20260730.1):
+  ok    image 550840 B; RAM .data+.bss 80684 B of 98304; pool 303168 B of 344064
+app      /tmp/pk/app/build/surface.bin  550840 B
+package  /tmp/pk/app/build/surface-0.21.0.fwsc  610108 B, identity FM-1_15002100
+TEST21S (FX_SINGLE_CORE=1):
+  ok    image 545228 B; RAM .data+.bss 80236 B of 98304; pool 303168 B of 344064
+app      /tmp/pk/app/build/surface.bin  545228 B
+package  /tmp/pk/app/build/surface-0.21.0.fwsc  610108 B, identity FM-1_15002100
+
+SHA-256, identical to the delivered files:
+6bb12e2a6f841aadb3b50df832d0cf0aa48a6ebf8f1dc022870ac8db372922a9  Resonate-Elements-TEST21.fwsc
+ba72bdbdd3e1c23cff0a52aa60ee262b3b989ecdb2cce8bc72db8f4906c6cfa0  Resonate-Elements-TEST21S.fwsc
+0e6bfe64a0d2398d50eead185c4b7ae6a5c30e441e8c03b21876eb09c36b4f43  Resonate-Elements-TEST21-M-Flasher.bin
+
+tests/check-package.py:
+FM-1_15002100: updater CRCs, application CRCs, loader and 550840 linked app bytes verified
+
+TEST20 reference (TEST20 source with its implicit double arithmetic written out) device FWSC:
+fc372a999cb46bd1c4f926fe9595e4ec697ae50aa184264c8d7fe0e0ce8c90fe = shipped Resonate-Elements-TEST20.fwsc
+make_mflasher.py with the same base reproduces TEST20's published full image: e02b9ef8dd11bcb87af8c7da22d9ea1a77fa9fac65b3fefee4eed65b64cf4bea

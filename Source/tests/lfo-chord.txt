@@ -1,0 +1,27 @@
+master 4096
+tap ENV
+spin K2 6
+tap LFO
+spin K1 5
+spin K2 2
+spin K3 45
+spin K4 2
+wav result.wav
+midi USB 90 48 64
+midi USB 90 50 64
+midi USB 90 54 64
+midi USB 90 60 64
+wait 120
+expect active_voices 4
+midi USB b0 40 7f
+midi USB 80 48 00
+midi USB 80 50 00
+midi USB 80 54 00
+midi USB 80 60 00
+wait 200
+expect active_voices 4
+midi USB b0 40 00
+wait 700
+wavstop
+expect dsp_faults 0
+expect budget_waits 0

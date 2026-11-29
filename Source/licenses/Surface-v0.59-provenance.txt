@@ -1,0 +1,25 @@
+Surface 1.2.4 native voice recovery / Resonate v0.59
+
+This is a static translation of the uploaded ARM Thumb/VFP voice engine, not recovered original C++ source and not a newly designed approximation. The plugin compiles the translated instructions to native machine code; no ARM emulator is used by Surface during playback. Unicorn is used only as an offline reference for verification.
+
+Firmware SHA256: d4df319626ec2a88f056f6ab08357c0f3d34b3d008e6763f2aa25c775fbe277c
+Firmware bytes: 84592; mapped at 0x08000000.
+Voice initialization: 0x08000b68 (float s0 = 48000 Hz).
+Voice render: 0x080012f0 (r0 voice, r1 float output, r2 frame count).
+Trigger fade: 0x08011450, called with voice+0x48 and s0=1,s1=0,s2=.008.
+6300 reachable instructions translated, including all seven sound-model paths and their mathematical helpers. Initialization is captured after running the unmodified voice initialization. Flash data is shared read-only; mutable state belongs to each voice. No hardware-startup stubs are needed for the isolated voice initializer/renderer.
+
+Voice fields relative to 0x24000530:
++4 frequency Hz; +8 Tone; +12 Decay; +20 Strike.
++0x18 next model, +0x19 current model, +0x1a trigger phase, +0x20 pending trigger.
+Dark flags at +0x6c,+0x16c,+0x258,+0x13a0,+0x1754,+0x1af8,+0x1d50,+0x1d54, as in the original main-loop assignment.
+
+Resonate mappings: Structure -> Model (seven evenly spaced choices); Brightness -> Tone; Decay -> Decay; Position -> Strike; Coupling -> Dark (off below 50%, on at/above 50%). MIDI controls pitch, trigger and velocity. Existing modulation destinations retain their parameter IDs. Natural/Damped release and host stereo width/panning are handled by Resonate. Tone/Decay/Strike can be modulated on sounding notes; Model takes effect on the next note.
+
+Scope: original per-voice digital synthesis is retained. Hardware ADC/GPIO, calibration, physical analog circuitry, module voice allocator, master compressor and four module stereo-routing modes are not ported. Resonate supplies voice allocation, level, panning, effects and sample-rate conversion. This is not a claim of end-to-end hardware equivalence.
+
+Run bash build-and-test.sh to regenerate and compare all seven models, both Dark modes and four parameter/pitch cases (one second each; 2,688,000 samples). Runtime plugin builds do not require Python, Capstone or Unicorn for this instrument.
+
+Manufacturer reference: https://www.qubitelectronix.com/shop/p/surface
+Firmware page: https://www.qubitelectronix.com/alternate-firmware/p/surface-v124
+Manual: https://static1.squarespace.com/static/56feccc7a3360c08ffa34ed4/t/60a59fe5a7222352acfc6d00/1621467122627/QB_Surface.pdf

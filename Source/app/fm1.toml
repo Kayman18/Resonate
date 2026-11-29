@@ -1,0 +1,19 @@
+name = "Surface"
+id_prefix = "FM-1_15"
+usb_manufacturer = "FM1"
+usb_product = "Resonate Elements TEST22"
+ble = false
+target_math = true
+usb_audio_in = true
+usb_audio_out = true
+words = "words.tsv"
+frozen_gen = "../assets/generated"
+include = ["vendor/rings"]
+device_include = ["vendor/cxx"]
+vendored = ["vendor/rings/", "vendor/cxx/"]
+mmio_skip = ["vendor/rings/"]
+o2 = ["../engine/gp5_reverb.cpp", "../engine/surface_fx.cpp", "../engine/gp5_delay_unit.cpp", "../engine/rings_surface.cpp", "vendor/rings/elements/resources.cc", "vendor/rings/elements/dsp/voice.cc", "vendor/rings/elements/dsp/resonator.cc", "vendor/rings/elements/dsp/exciter.cc", "vendor/rings/elements/dsp/multistage_envelope.cc", "vendor/rings/elements/dsp/string.cc", "vendor/rings/elements/dsp/tube.cc", "vendor/rings/rings/resources.cc", "vendor/rings/rings/dsp/part.cc", "vendor/rings/rings/dsp/resonator.cc", "vendor/rings/rings/dsp/string.cc", "vendor/rings/stmlib/dsp/units.cc", "vendor/rings/stmlib/utils/random.cc", "../engine/generated/*.cpp", "../engine/NativeInitialData.cpp", "../engine/surface.cpp", "../engine/SurfaceFilters.cpp", "../engine/SurfaceRateData.cpp"]
+o2_cflags = ["-DM_PI=3.14159265358979323846", "-fno-threadsafe-statics", "-O2", "-std=c++11", "-fno-exceptions", "-fno-rtti", "-ffp-contract=off"]
+tagline = "Four-voice physical modeling"
+licence = "See bundled source notices"
+credits = "Resonate Surface recovery, fm1-base and Felucca BSP"

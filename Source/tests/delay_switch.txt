@@ -1,0 +1,30 @@
+master 4096
+tap FX
+tap FX
+tap FX
+spin K3 40
+spin K4 50
+tapkey 7
+wait 400
+expect delay_running 1
+spin K1 1
+wait 100
+spin K1 1
+wait 100
+spin K1 3
+wait 100
+spin K1 -9
+wait 800
+tapkey 9
+wait 1500
+expect delay_running 1
+spin K4 -100
+wait 3000
+expect delay_running 0
+tapkey 7
+wait 600
+expect delay_running 0
+spin K4 40
+tapkey 7
+wait 600
+expect delay_running 1

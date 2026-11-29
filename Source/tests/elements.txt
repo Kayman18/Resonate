@@ -1,0 +1,89 @@
+master 4096
+spin PRESET 24
+expect preset 24
+expect model 6
+expect elements_assets 1
+expect fx_chorus 0
+expect fx_mix 0
+expect active_voices 0
+shot elements-main.png
+wav elements-mallet.wav
+midi USB 90 3c 64
+wait 500
+midi USB 80 3c 00
+wait 500
+wavstop
+expect active_voices 1
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect elements_bow 75
+wav elements-bow.wav
+midi TRS 90 39 64
+wait 800
+midi TRS 80 39 00
+wait 600
+wavstop
+tap FX
+shot elements-bow.png
+tap FX
+shot elements-blow.png
+tap FX
+shot elements-strike.png
+tap FX
+shot elements-setup.png
+spin PRESET 1
+wav elements-breath.wav
+key 7 down
+wait 800
+key 7 up
+wait 600
+wavstop
+spin PRESET 1
+wav elements-string.wav
+midi USB 90 3c 64
+wait 300
+midi USB 90 40 64
+wait 300
+midi USB 80 40 00
+wait 300
+midi USB e0 7f 7f
+wait 300
+midi USB b0 40 7f
+midi USB 80 3c 00
+wait 300
+midi USB b0 40 00
+wait 300
+wavstop
+tap FX
+tap FX
+tap FX
+tap FX
+spin K3 1
+wav elements-strings.wav
+midi USB 90 43 64
+wait 500
+midi USB 80 43 00
+wait 500
+wavstop
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 7
+expect model 0
+wav returned-surface.wav
+key 7 down
+wait 300
+key 7 up
+wait 500
+wavstop
+spin PRESET 4
+expect model 1
+wav returned-rings.wav
+midi USB 90 3c 64
+wait 300
+midi USB 80 3c 00
+wait 500
+wavstop
+expect dsp_faults 0

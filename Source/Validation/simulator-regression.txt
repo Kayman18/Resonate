@@ -1,0 +1,41 @@
+host simulator regression, TEST22
+ok   bank.txt
+ok   delay.txt
+ok   delay_switch.txt
+ok   effects.txt
+ok   elements-extra.txt
+ok   elements-presets.txt
+ok   elements-stress.txt
+ok   elements.txt
+ok   fm1-smoke.txt
+ok   four-voices.txt
+ok   glo.txt
+ok   high-notes.txt
+ok   home2.txt
+ok   idle-recovery.txt
+ok   lfo-chord.txt
+ok   lfo4.txt
+ok   lfo_new.txt
+ok   lfo_targets.txt
+ok   new-resonators.txt
+ok   octave.txt
+ok   overlay.txt
+ok   pops.txt
+ok   reserve-recovery.txt
+ok   rings.txt
+ok   seq.txt
+ok   seq_octave.txt
+ok   settings.txt
+ok   slide.txt
+ok   strum_sync.txt
+ok   two-voices-high.txt
+ok   uboot.txt
+ok   usb-midi.txt
+
+sequencer, Sloth, delay and resource tests
+all sequencer tests passed
+sloth_test: ok
+Sweep Echo  dry-vs-wet rms diff   369.8   peak  3515   ok
+Ping Pong   dry-vs-wet rms diff   435.8   peak  3250   ok
+first echo 357.0 ms after the note (want 357)
+PASS exact compiled Elements sample/table values match the external flash bank

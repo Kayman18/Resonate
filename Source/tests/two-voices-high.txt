@@ -1,0 +1,28 @@
+master 4096
+tap ENV
+tap EDIT
+wav duo-high-model0.wav
+midi TRS 90 60 64
+midi TRS 90 6c 64
+wait 300
+midi TRS 80 60 00
+midi TRS 90 54 64
+wait 200
+midi TRS 80 6c 00
+midi TRS 80 54 00
+wait 150
+wavstop
+spin K4 1
+wav duo-high-model1.wav
+midi TRS 90 60 64
+midi TRS 90 6c 64
+wait 300
+midi TRS 80 60 00
+midi TRS 90 54 64
+wait 200
+midi TRS 80 6c 00
+midi TRS 80 54 00
+wait 150
+wavstop
+expect dsp_faults 0
+expect budget_waits 0

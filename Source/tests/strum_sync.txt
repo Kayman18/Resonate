@@ -1,0 +1,34 @@
+# The strum's note-to-note gap is a note division of the sequencer tempo (SEQ page 2, K3), capped at 300 ms.
+master 4096
+tap SEQ
+expect page 7
+spin K1 2
+expect seq_tempo 116
+tap SEQ
+expect page 8
+expect strum_ms 32
+spin K3 4
+expect strum_ms 129
+spin K3 20
+expect strum_ms 300
+spin K3 -20
+expect strum_ms 32
+spin K3 6
+expect strum_ms 258
+tap SEQ
+tap SEQ
+tap SEQ
+tap SEQ
+tap SEQ
+expect page 7
+spin K4 -76
+expect seq_tempo 40
+tap SEQ
+spin K3 -6
+expect strum_ms 93
+spin K3 2
+expect strum_ms 187
+spin K3 20
+expect strum_ms 300
+tap SEQ
+expect page 9

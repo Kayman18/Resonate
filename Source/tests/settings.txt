@@ -1,0 +1,45 @@
+# Saved settings: nothing is written until something changes, the write waits for 3 s of quiet and for the sequencer to stop,
+# and after a reboot (power cycle) everything that was set is back.
+master 4096
+wait 4000
+expect settings_saves 0
+tap GLO
+wait 1200
+spin K2 -32
+tap HOME
+spin K1 7
+spin ALGO 1
+tap LFO
+spin K2 4
+spin K3 40
+tap SEQ
+spin K4 10
+wait 1500
+expect settings_saves 0
+wait 3500
+expect settings_saves 1
+wait 6000
+expect settings_saves 1
+# a change while the sequencer runs is held back until it stops
+tap LFO
+spin K3 -10
+tap PLAY
+wait 5000
+expect seq_running 1
+expect settings_saves 1
+tap PLAY
+tap REC
+wait 4500
+expect seq_running 0
+wait 12000
+expect settings_saves 2
+reboot
+wait 300
+expect global_tune -32
+expect model 1
+expect lfo_shape1 4
+expect lfo_depth1 30
+expect seq_tempo 94
+expect settings_saves 2
+wait 6000
+expect settings_saves 2

@@ -1,0 +1,61 @@
+master 4096
+spin PRESET 0
+spin PRESET 4
+expect model 1
+wav modal.wav
+midi USB 90 3c 64
+midi USB 90 40 64
+midi TRS 90 43 64
+key 18 down
+wait 350
+expect active_voices 4
+key 18 up
+wait 800
+wavstop
+tap REC
+wait 70
+expect active_voices 0
+wav modal-panic.wav
+wait 100
+wavstop
+spin PRESET 4
+expect model 2
+wav sympathetic.wav
+midi USB 90 3c 64
+midi USB 90 40 64
+midi TRS 90 43 64
+key 18 down
+wait 350
+expect active_voices 4
+key 18 up
+wait 800
+wavstop
+tap REC
+wait 70
+expect active_voices 0
+wav sympathetic-panic.wav
+wait 100
+wavstop
+spin PRESET 4
+expect model 3
+wav string.wav
+midi USB 90 3c 64
+midi USB 90 40 64
+midi TRS 90 43 64
+key 18 down
+wait 350
+expect active_voices 4
+key 18 up
+wait 800
+wavstop
+tap REC
+wait 70
+expect active_voices 0
+wav string-panic.wav
+wait 100
+wavstop
+spin PRESET 22
+expect model 0
+key 2 down
+wait 100
+expect active_voices 1

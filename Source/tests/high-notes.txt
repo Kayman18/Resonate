@@ -1,0 +1,32 @@
+master 4096
+expect engine_rate 12000
+wav high-full.wav
+midi USB 90 60 60
+wait 180
+midi USB 80 60 00
+midi USB 90 6c 60
+wait 180
+midi USB 80 6c 00
+wavstop
+tap REC
+dsp_chunk 16
+wav high-16.wav
+midi TRS 90 60 60
+wait 180
+midi TRS 80 60 00
+midi TRS 90 6c 60
+wait 180
+midi TRS 80 6c 00
+wavstop
+tap REC
+dsp_chunk 8
+wav high-8.wav
+midi USB 90 60 60
+wait 180
+midi USB 80 60 00
+midi USB 90 6c 60
+wait 180
+midi USB 80 6c 00
+wavstop
+expect dsp_faults 0
+expect budget_waits 0

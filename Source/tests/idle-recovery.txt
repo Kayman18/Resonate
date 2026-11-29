@@ -1,0 +1,74 @@
+wait 1400
+expect active_voices 0
+expect budget_waits 0
+expect dsp_faults 0
+expect engine_rate 12000
+master 4096
+budget_slices 6
+midi TRS 90 3c 64
+wait 120
+expect active_voices 1
+expect budget_waits 0
+midi TRS 80 3c 00
+wait 13000
+expect active_voices 0
+expect budget_waits 0
+wav quiet.wav
+wait 500
+wavstop
+budget_slices 1
+wav budget-attack.wav
+midi USB 90 3c 64
+wait 250
+expect budget_waits >1
+expect active_voices 1
+expect dsp_faults 0
+budget_slices 6
+wait 120
+midi USB 80 3c 00
+wait 120
+wavstop
+tap REC
+wait 100
+expect active_voices 0
+budget_slices -1
+midi USB 90 43 64
+wait 100
+expect active_voices 1
+tap SEL
+tap SEL
+tap SEL
+spin K4 1
+expect dsp_bypass 1
+wait 60
+expect active_voices 0
+wav bypass.wav
+midi USB 90 48 64
+tapkey 4
+wait 200
+wavstop
+expect active_voices 0
+spin K4 -1
+expect dsp_bypass 0
+spin K3 -1
+expect engine_rate 8000
+wav rate-8k.wav
+tapkey 7
+wait 150
+wavstop
+spin K3 2
+expect engine_rate 24000
+wav rate-24k.wav
+tapkey 7
+wait 150
+wavstop
+spin K3 1
+expect engine_rate 48000
+wav rate-48k.wav
+tapkey 7
+wait 150
+wavstop
+tap REC
+wait 100
+expect active_voices 0
+expect dsp_faults 0

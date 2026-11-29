@@ -1,0 +1,65 @@
+master 4096
+expect page 0
+expect led_mask 31663
+tap ENV
+expect overlay_active 1
+shot overlay-voice.png
+wait 300
+expect overlay_active 1
+wait 700
+expect overlay_active 0
+expect page 1
+shot page-voice.png
+tap SEQ
+expect page 7
+wait 1000
+shot page-seq.png
+tap SEQ
+expect page 8
+tap SEL
+wait 1000
+shot page-browser.png
+tap SEL
+wait 1000
+shot page-cpu.png
+tap SEL
+wait 1000
+shot page-diag.png
+tap EDIT
+wait 1000
+tap FX
+wait 1000
+shot page-fx.png
+tap OCT+
+expect overlay_active 1
+shot overlay-oct.png
+wait 1000
+tap PLAY
+shot overlay-play.png
+wait 1000
+shot page-playing.png
+tap PLAY
+wait 400
+turn PRESET 1
+expect overlay_active 1
+shot overlay-preset.png
+wait 300
+expect overlay_active 1
+wait 800
+expect overlay_active 0
+expect preset 1
+tap SEQ
+tap SEQ
+tap SEQ
+tap SEQ
+tap SEQ
+tap SEQ
+expect page 12
+wait 1000
+shot page-seq5.png
+tap SEL
+wait 1000
+expect page 15
+turn PRESET 1
+wait 300
+expect overlay_active 0

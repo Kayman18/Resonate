@@ -1,0 +1,36 @@
+# TEST31: the new LFO shapes (RAMP DN, S&H, SLOTH X), the new targets (DELAY MIX, REVERB MIX, DELAY TIME, TUNE) and synced rates.
+master 4096
+tap LFO
+spin K2 -20
+spin K2 13
+expect lfo_shape1 13
+spin K2 -20
+spin K2 9
+expect lfo_shape1 9
+# synced rates sit above the free ones
+spin K1 -40
+spin K1 40
+expect lfo_rate1 27
+# a Sloth's RATE is a speed: it cannot be synced, so the first turn pulls it back into the free range
+spin K2 4
+spin K2 1
+spin K1 1
+expect lfo_rate1 16
+# slow SQR at full depth: its first half is +1, so TUNE gives +100 cents, DELAY MIX and REVERB MIX saturate at 100 from 0
+spin K1 -40
+spin K2 -20
+spin K2 3
+spin K3 100
+spin K4 -20
+spin K4 10
+wait 300
+expect tune_mod 100
+spin K4 -3
+wait 300
+expect dmix_mod 100
+spin K4 1
+wait 300
+expect rmix_mod 100
+spin K4 -20
+wait 300
+expect tune_mod 0

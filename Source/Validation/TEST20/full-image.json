@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "size_bytes": 1048576,
+  "app_bytes": 543756,
+  "assets_bytes": 282564,
+  "base_sha256": "c4ee0da0e4a0a08e17635c254d93d41ea1734da11ded04a056b35110e17d6572",
+  "sha256": "e02b9ef8dd11bcb87af8c7da22d9ea1a77fa9fac65b3fefee4eed65b64cf4bea",
+  "managed_ranges": [
+    "0x4000..0x92FFF",
+    "0x97000..0xDBFFF"
+  ],
+  "all_other_bytes_preserved_from_base": true
+}

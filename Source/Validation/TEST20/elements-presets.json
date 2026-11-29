@@ -1,0 +1,52 @@
+[
+  {
+    "preset": "elements-preset-01.wav",
+    "rms": 0.054998133049073014,
+    "peak": 0.421539306640625
+  },
+  {
+    "preset": "elements-preset-02.wav",
+    "rms": 0.07165694331894505,
+    "peak": 0.20806884765625
+  },
+  {
+    "preset": "elements-preset-03.wav",
+    "rms": 0.15060814025439345,
+    "peak": 0.421600341796875
+  },
+  {
+    "preset": "elements-preset-04.wav",
+    "rms": 0.06750533550087442,
+    "peak": 0.421173095703125
+  },
+  {
+    "preset": "elements-preset-05.wav",
+    "rms": 0.1102554006747776,
+    "peak": 0.359527587890625
+  },
+  {
+    "preset": "elements-preset-06.wav",
+    "rms": 0.023748759018063177,
+    "peak": 0.135345458984375
+  },
+  {
+    "preset": "elements-preset-07.wav",
+    "rms": 0.03351853692100972,
+    "peak": 0.4407958984375
+  },
+  {
+    "preset": "elements-preset-08.wav",
+    "rms": 0.03642864240591197,
+    "peak": 0.1834716796875
+  },
+  {
+    "preset": "elements-preset-09.wav",
+    "rms": 0.04040882728865025,
+    "peak": 0.42144775390625
+  },
+  {
+    "preset": "elements-preset-10.wav",
+    "rms": 0.1483748650672187,
+    "peak": 0.3592529296875
+  }
+]

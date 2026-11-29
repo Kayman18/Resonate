@@ -1,0 +1,42 @@
+master 4096
+tap ENV
+tap EDIT
+wav four-model0.wav
+midi USB 90 54 64
+midi USB 90 58 64
+midi USB 90 5b 64
+midi USB 90 60 64
+wait 300
+expect active_voices 4
+midi USB 80 54 00
+midi USB 80 58 00
+midi USB 90 6c 64
+midi USB 90 30 64
+wait 250
+midi USB 80 5b 00
+midi USB 80 60 00
+midi USB 80 6c 00
+midi USB 80 30 00
+wait 200
+wavstop
+spin K4 1
+wav four-model1.wav
+midi USB 90 54 64
+midi USB 90 58 64
+midi USB 90 5b 64
+midi USB 90 60 64
+wait 300
+expect active_voices 4
+midi USB 80 54 00
+midi USB 80 58 00
+midi USB 90 6c 64
+midi USB 90 30 64
+wait 250
+midi USB 80 5b 00
+midi USB 80 60 00
+midi USB 80 6c 00
+midi USB 80 30 00
+wait 200
+wavstop
+expect dsp_faults 0
+expect budget_waits 0

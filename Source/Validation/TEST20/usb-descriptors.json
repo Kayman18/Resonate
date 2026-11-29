@@ -1,0 +1,64 @@
+{
+  "PASS": "linked USB-MIDI IN/OUT and audio capture/playback descriptors",
+  "sample_rate": 44100,
+  "interfaces": [
+    {
+      "interface": 0,
+      "alt": 0,
+      "class": 1,
+      "subclass": 1
+    },
+    {
+      "interface": 1,
+      "alt": 0,
+      "class": 1,
+      "subclass": 3
+    },
+    {
+      "interface": 2,
+      "alt": 0,
+      "class": 1,
+      "subclass": 2
+    },
+    {
+      "interface": 2,
+      "alt": 1,
+      "class": 1,
+      "subclass": 2
+    },
+    {
+      "interface": 3,
+      "alt": 0,
+      "class": 1,
+      "subclass": 2
+    },
+    {
+      "interface": 3,
+      "alt": 1,
+      "class": 1,
+      "subclass": 2
+    }
+  ],
+  "endpoints": [
+    {
+      "address": 1,
+      "type": 2,
+      "max_packet": 64
+    },
+    {
+      "address": 129,
+      "type": 2,
+      "max_packet": 64
+    },
+    {
+      "address": 132,
+      "type": 1,
+      "max_packet": 184
+    },
+    {
+      "address": 4,
+      "type": 1,
+      "max_packet": 196
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+master 4096
+spin PRESET 24
+expect midi_out 0
+midi USB 90 3c 64
+wait 40
+midi USB 80 3c 00
+wait 40
+expect midi_out 0
+key 7 down
+wait 60
+expect midi_out 1
+key 7 up
+wait 60
+expect midi_out 2

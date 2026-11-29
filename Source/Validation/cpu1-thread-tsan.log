@@ -1,0 +1,7 @@
+CPU1 as a pthread (tests/fx-reference/host_dc_pthread.cpp), gcc -fsanitize=thread, DC_JITTER=1 random CPU1 start delays
+elements-extra: EL_HASH f44d050a2e9697f3 133262 ThreadSanitizer warnings: 0
+elements-stress: EL_HASH f8d1e184101e87e2 58101 ThreadSanitizer warnings: 0
+elements-presets: EL_HASH 6813dd8a9ccc1cf6 32119 ThreadSanitizer warnings: 0
+
+whole script suite under ThreadSanitizer:
+ThreadSanitizer warnings across the suite: 0

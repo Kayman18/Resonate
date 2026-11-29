@@ -1,0 +1,100 @@
+master 4096
+expect delay_mix 0
+expect delay_running 0
+expect delay_mode 0
+tap FX
+tap FX
+tap FX
+expect page 5
+wait 1000
+shot delay-page.png
+expect delay_time 350
+spin K2 -15
+expect delay_time 200
+spin K3 20
+expect delay_feedback 55
+spin K4 40
+expect delay_mix 40
+spin K4 100
+expect delay_mix 100
+spin K2 200
+expect delay_time 1000
+spin K4 -100
+expect delay_mix 0
+spin K4 30
+# every mode: the time is pulled into the mode's range (Slapback 300, Sweep and Ping Pong 500, Rev Echo 780, Ring from 40)
+spin K1 2
+expect delay_mode 2
+expect delay_time 300
+spin K1 1
+expect delay_mode 3
+expect delay_time 300
+spin K2 100
+expect delay_time 1000
+spin K1 3
+expect delay_mode 6
+expect delay_time 780
+spin K1 1
+expect delay_mode 7
+spin K2 -200
+expect delay_time 40
+wait 300
+shot delay-ring.png
+spin K1 1
+expect delay_mode 8
+expect delay_time 40
+spin K2 100
+expect delay_time 500
+spin K1 1
+expect delay_mode 9
+expect delay_time 500
+spin K1 5
+expect delay_mode 9
+# the second delay page is always there: FX, REVERB, DELAY, DELAY 2 (we are on DELAY, mode 9)
+expect page 5
+tap FX
+expect page 6
+wait 1000
+shot delay-page2.png
+expect delay_sync 0
+tap FX
+expect page 3
+tap FX
+tap FX
+expect page 5
+spin K1 -9
+expect delay_mode 0
+tap FX
+expect page 6
+# sync follows the sequencer tempo (84 BPM for the default style): quarter note = 1250 x 48 / 84 = 714 ms
+expect seq_tempo 84
+spin K1 6
+expect delay_sync 6
+expect delay_effective_ms 714
+spin K1 -3
+expect delay_sync 3
+expect delay_effective_ms 357
+spin K1 -1
+expect delay_sync 2
+expect delay_effective_ms 238
+spin K1 -1
+expect delay_sync 1
+expect delay_effective_ms 178
+spin K1 7
+expect delay_sync 8
+expect delay_effective_ms 714
+# the time folds into the mode's range: Slapback tops out at 300 ms
+tap FX
+tap FX
+tap FX
+expect page 5
+spin K1 2
+expect delay_mode 2
+tap FX
+expect page 6
+spin K1 -2
+expect delay_sync 6
+expect delay_effective_ms 179
+spin K1 -100
+expect delay_sync 0
+tap HOME

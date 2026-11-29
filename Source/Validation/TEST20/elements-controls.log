@@ -1,0 +1,14 @@
+  ok preset == 24
+  ok model == 6
+  ok elements_assets == 1
+  ok fx_chorus == 0
+  ok fx_mix == 0
+  ok active_voices == 0
+  ok active_voices == 1
+  ok active_voices == 0
+  ok elements_bow == 75
+  ok active_voices == 0
+  ok model == 0
+  ok model == 1
+  ok dsp_faults == 0
+host: 9225 ms simulated, 228 blits, render 0.7% of real time (host CPU)

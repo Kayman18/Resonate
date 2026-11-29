@@ -1,0 +1,93 @@
+{
+  "upstream_commit": "f4cfa7697095a28d292bff758beb51deb49b5a86",
+  "flash_start": 618496,
+  "flash_end_reserved": 901120,
+  "length": 282564,
+  "payload_crc32": 520092555,
+  "arrays": [
+    {
+      "name": "smp_sample_data",
+      "type": "int16_t",
+      "offset": 64,
+      "bytes": 256026
+    },
+    {
+      "name": "lut_sine",
+      "type": "float",
+      "offset": 256092,
+      "bytes": 16388
+    },
+    {
+      "name": "lut_env_increments",
+      "type": "float",
+      "offset": 272480,
+      "bytes": 1032
+    },
+    {
+      "name": "lut_env_linear",
+      "type": "float",
+      "offset": 273512,
+      "bytes": 1032
+    },
+    {
+      "name": "lut_env_expo",
+      "type": "float",
+      "offset": 274544,
+      "bytes": 1032
+    },
+    {
+      "name": "lut_env_quartic",
+      "type": "float",
+      "offset": 275576,
+      "bytes": 1032
+    },
+    {
+      "name": "lut_approx_svf_gain",
+      "type": "float",
+      "offset": 276608,
+      "bytes": 1028
+    },
+    {
+      "name": "lut_approx_svf_g",
+      "type": "float",
+      "offset": 277636,
+      "bytes": 1028
+    },
+    {
+      "name": "lut_approx_svf_r",
+      "type": "float",
+      "offset": 278664,
+      "bytes": 1028
+    },
+    {
+      "name": "lut_approx_svf_h",
+      "type": "float",
+      "offset": 279692,
+      "bytes": 1028
+    },
+    {
+      "name": "lut_4_decades",
+      "type": "float",
+      "offset": 280720,
+      "bytes": 1028
+    },
+    {
+      "name": "lut_fm_frequency_quantizer",
+      "type": "float",
+      "offset": 281748,
+      "bytes": 516
+    },
+    {
+      "name": "lut_detune_quantizer",
+      "type": "float",
+      "offset": 282264,
+      "bytes": 260
+    },
+    {
+      "name": "smp_boundaries",
+      "type": "size_t",
+      "offset": 282524,
+      "bytes": 40
+    }
+  ]
+}

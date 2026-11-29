@@ -1,0 +1,66 @@
+master 4096
+expect seq_running 0
+tap SEQ
+expect seq_style 8
+spin K1 2
+expect seq_style 10
+expect seq_tempo 116
+spin K2 5
+expect seq_prog 5
+spin K4 -10
+expect seq_tempo 106
+spin K4 10
+expect seq_tempo 116
+tap SEQ
+expect seq_density 100
+spin K1 -20
+expect seq_density 80
+spin K2 30
+expect seq_strum 30
+spin K3 5
+spin K4 -1
+tap SEQ
+spin K2 60
+tap SEQ
+spin K1 -3
+spin K3 3
+spin K4 1
+tap SEQ
+spin K1 20
+spin K2 1
+spin K3 20
+tap SEQ
+spin K1 40
+tap SEQ
+expect page 7
+expect seq_style 10
+spin K1 -2
+spin K2 -5
+tap SEQ
+spin K1 -100
+expect seq_density 0
+wav sequencer.wav
+tap PLAY
+wait 3000
+expect seq_note_ons 0
+spin K1 100
+expect seq_density 100
+wait 4000
+expect seq_dropped 0
+tap PLAY
+wait 600
+expect seq_running 0
+expect seq_queued 0
+wavstop
+tap PLAY
+wait 300
+expect seq_running 1
+tap EDIT
+spin K4 1
+wait 1200
+expect seq_dropped 0
+tap PLAY
+wait 800
+tap REC
+wait 300
+expect active_voices 0

@@ -1,0 +1,26 @@
+master 4096
+expect engine_rate 12000
+wav high-reserve.wav
+midi USB 90 6c 64
+wait 150
+expect active_voices 1
+expect reserve_depth >23
+expect budget_waits 0
+budget_next 5
+wait 12
+expect budget_waits 0
+expect active_voices 1
+wait 100
+expect reserve_depth >23
+budget_next 5
+wait 12
+expect budget_waits 0
+expect dsp_faults 0
+wait 100
+midi USB 80 6c 00
+wait 40
+wavstop
+tap REC
+wait 30
+expect reserve_depth 0
+expect active_voices 0
