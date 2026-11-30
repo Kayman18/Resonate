@@ -39,16 +39,24 @@ static const SurfacePreset presets[SURFACE_PATCHES] = {
     {"Slow Beating", {37, 73, 49, 5, 0, 0, 70, 47, 50}, {8, 30, 0, 18, 47, 58, 0, 33, 35, 0, 0, 50, 50, 50, 0, 0}},
     {"Octave Harp", {100, 68, 74, 5, 0, 0, 70, 38, 64}, {14, 35, 4, 19, 45, 50, 0, 33, 35, 0, 0, 50, 50, 50, 0, 0}},
     {"Wide Twelve", {81, 79, 65, 5, 0, 0, 70, 61, 62}, {25, 54, 9, 26, 58, 63, 52, 33, 35, 0, 0, 50, 50, 50, 0, 0}},
-    {"Mallet Bloom", {25,45,65,6,0,0,65,30,50}, {0,0,0,0,0,0,0, 33,35,0,0,50,50,50,0,0}},
-    {"Bowed Halo", {45,65,45,6,0,0,65,45,50}, {0,0,0,0,0,0,0, 33,35,0,0,50,50,50,0,0}},
-    {"Breath Pipe", {65,55,60,6,0,0,65,55,50}, {0,0,0,0,0,0,0, 33,35,0,0,50,50,50,0,0}},
+    /* Elements, 25-39. 1.1: Steel String, Glass Needles, Soft Cello and Chord Lantern are 1.0's, in their 1.0 slots; the
+     * rest are new strings, mallets and chromatic percussion, with their own reverb. {geometry, damping, brightness, model,
+     * -, -, level, position, -}; the exciter settings are in elements_preset() below, in the same order. */
+    {"Marimba",        {31,48,20,6,0,0,74,50,50}, {0,20,1,14,30,60,0, 33,35,0,0,50,50,50,0,0}},
+    {"Vibraphone",     {33,90,24,6,0,0,68,50,50}, {10,30,2,22,55,50,0, 33,35,0,0,50,50,50,0,0}},
+    {"Xylophone",      {38,34,38,6,0,0,72,32,50}, {0,20,1,12,28,60,0, 33,35,0,0,50,50,50,0,0}},
     {"Steel String", {35,65,55,6,0,0,65,35,50}, {0,0,0,0,0,0,0, 33,35,0,0,50,50,50,0,0}},
-    {"Bronze Ritual", {73,76,55,6,0,0,60,39,50}, {0,0,0,0,0,0,0, 33,35,0,0,50,50,50,0,0}},
+    {"Tubular Bells",  {56,90,25,6,0,0,64,22,50}, {0,20,3,24,62,45,0, 33,35,0,0,50,50,50,0,0}},
     {"Glass Needles", {90,65,85,6,0,0,55,68,50}, {0,0,0,0,0,0,0, 33,35,0,0,50,50,50,0,0}},
-    {"Rosewood Tap", {12,28,38,6,0,0,72,25,50}, {0,0,0,0,0,0,0, 33,35,0,0,50,50,50,0,0}},
+    {"Kalimba",        {40,48,40,6,0,0,72,18,50}, {0,20,0,14,30,55,0, 33,35,0,0,50,50,50,0,0}},
     {"Soft Cello", {30,55,30,6,0,0,75,35,50}, {0,0,0,0,0,0,0, 33,35,0,0,50,50,50,0,0}},
     {"Chord Lantern", {67,75,65,6,0,0,65,48,50}, {0,0,0,0,0,0,0, 33,35,0,0,50,50,50,0,0}},
-    {"Wind and Wire", {58,68,55,6,0,0,60,60,50}, {0,0,0,0,0,0,0, 33,35,0,0,50,50,50,0,0}},
+    {"Concert Harp",   {22,74,50,6,0,0,60,45,50}, {0,20,2,20,50,50,0, 33,35,0,0,50,50,50,0,0}},
+    {"Nylon Guitar",   {18,62,40,6,0,0,62,28,50}, {0,20,1,12,30,60,0, 33,35,0,0,50,50,50,0,0}},
+    {"Hammer Dulcimer",{5,72,68,6,0,0,62,30,50},  {8,25,2,18,48,50,0, 33,35,0,0,50,50,50,0,0}},
+    {"Koto",           {24,60,62,6,0,0,66,20,50}, {0,20,1,14,34,55,0, 33,35,0,0,50,50,50,0,0}},
+    {"Glockenspiel",   {46,68,46,6,0,0,62,30,50}, {0,20,5,18,45,40,0, 33,35,0,0,50,50,50,0,0}},
+    {"Celesta",        {44,76,28,6,0,0,68,50,50}, {6,25,2,18,46,55,0, 33,35,0,0,50,50,50,0,0}},
 };
 static const char *const model_names[SURFACE_MODELS] = {
     "PLUCK", "MODAL", "SYMP", "STRING", "MALLET", "DOUBLE", "ELEMENTS"
@@ -63,10 +71,15 @@ static volatile unsigned overlay_kind, overlay_play;   /* 1 page, 2 octave, 3 se
 static unsigned overlay_active, led_mask, frame_invalidate;
 static volatile unsigned update_hold, update_shown;   /* OCT- + OCT+ held: the boot loader countdown */
 static volatile unsigned dsp_faults, active_voices, budget_waits, budget_baseline;
-/* Click watch: a sudden jump in the final output (second difference over ~3% of full scale) with no note start in the last
- * ~93 ms is counted as a pop. Shown on the Performance page; it tells firmware pops from ones made after the output. */
+/* Click watch: a sudden jump in the final output with no note start in the last ~93 ms is counted as a pop. Shown on the
+ * Performance page; it tells firmware pops from ones made after the output.
+ * 1.1: the jump (second difference over ~3% of full scale) must also stand well clear of what the signal has been doing.
+ * 1.0 counted every sample over the fixed level, and any loud partial above about 1.7 kHz is over it all the time: one held
+ * Bronze Ritual note read 200,000 "pops" in three seconds of clean output. A click is an outlier; bright sound is not. */
 static volatile unsigned pop_count, pop_baseline, since_attack = 1u << 20;
 static int32_t pop_prev[2][2];
+static uint32_t pop_floor[2];              /* running mean of |second difference|, per channel */
+enum { POP_JUMP = 250000, POP_OUTLIER = 8 };
 #ifndef PLAT_HOST
 extern unsigned fm1_uac_glitches(void);
 #define usb_glitches fm1_uac_glitches()
@@ -78,7 +91,9 @@ static inline void click_watch(unsigned ch, int32_t x) {
     const int32_t d = x - 2 * pop_prev[ch][0] + pop_prev[ch][1];
     pop_prev[ch][1] = pop_prev[ch][0];
     pop_prev[ch][0] = x;
-    if ((d > 250000 || d < -250000) && since_attack > 4096u) ++pop_count;
+    const uint32_t m = (uint32_t)(d < 0 ? -d : d);
+    if (m > POP_JUMP && m > POP_OUTLIER * pop_floor[ch] && since_attack > 4096u) ++pop_count;
+    pop_floor[ch] += (int32_t)(m - pop_floor[ch]) >> 6;   /* ~1.5 ms: follows the sound, not one sample */
 }
 static volatile unsigned dsp_bypass, rate_index, reserve_depth;
 #ifdef PLAT_HOST
@@ -207,19 +222,27 @@ static SurfaceParams modulate(unsigned frames) {
 }
 
 static void elements_preset(unsigned at) {
-    static const ElementsSettings settings[10] = {
-        {0,50,0,50,50,80,0,50,100,0,0},
-        {75,55,0,50,50,0,0,50,100,0,0},
-        {0,50,75,35,60,0,0,50,100,0,0},
-        {0,50,0,50,50,80,45,65,100,0,1},
-        {0,50,0,50,50,75,20,60,100,10,0},
-        {0,50,0,50,50,70,33,88,100,0,0},
-        {0,50,0,50,50,80,5,30,100,0,0},
-        {70,35,0,50,50,10,48,30,62,10,1},
-        {0,50,0,50,50,75,52,60,100,15,2},
-        {25,40,45,62,55,35,65,55,72,25,0}
+    /* {bow, bow timbre, blow, blow model, blow timbre, strike, strike model, strike timbre, envelope, signature, resonator}
+     * strike model: 0-40 sampled mallets (soft to hard), 40-60 mallet model, 60-80 plectrum, 80-100 particles.
+     * resonator: 0 modal, 1 string, 2 five strings. */
+    static const ElementsSettings settings[ELEMENTS_PRESETS] = {
+        {0,50,0,50,50,80,8,30,100,0,0},      /* Marimba */
+        {0,50,0,50,50,78,14,45,100,0,0},     /* Vibraphone */
+        {0,50,0,50,50,82,26,50,100,0,0},     /* Xylophone */
+        {0,50,0,50,50,80,45,65,100,0,1},     /* Steel String (1.0) */
+        {0,50,0,50,50,76,20,35,100,0,0},     /* Tubular Bells */
+        {0,50,0,50,50,70,33,88,100,0,0},     /* Glass Needles (1.0) */
+        {0,50,0,50,50,80,44,40,100,0,0},     /* Kalimba */
+        {70,35,0,50,50,10,48,30,62,10,1},    /* Soft Cello (1.0) */
+        {0,50,0,50,50,75,52,60,100,15,2},    /* Chord Lantern (1.0) */
+        {0,50,0,50,50,78,66,40,100,0,1},     /* Concert Harp */
+        {0,50,0,50,50,78,70,35,100,0,1},     /* Nylon Guitar */
+        {0,50,0,50,50,76,46,60,100,0,2},     /* Hammer Dulcimer */
+        {0,50,0,50,50,80,72,55,100,0,1},     /* Koto */
+        {0,50,0,50,50,74,30,85,100,0,0},     /* Glockenspiel */
+        {0,50,0,50,50,78,12,60,100,0,0},     /* Celesta */
     };
-    elements_settings=settings[at>=24 && at<34 ? at-24 : 0];
+    elements_settings=settings[at>=FIRST_ELEMENTS_PATCH && at<SURFACE_PATCHES ? at-FIRST_ELEMENTS_PATCH : 0];
 }
 /* Saved settings (TEST30): one flash object (OBJ_SETTINGS, A/B sectors, CRC, torn-write safe) holding what you set: the preset and
  * the knobs you moved on it (model, tone ... level, the effects with the delay), the sequencer's 24 settings, the four LFOs,
@@ -333,6 +356,37 @@ static void settings_service(void) {
     ++set_saves;
 }
 
+/* 1.1: Elements' second voice borrows the Surface voice buffers; both engines
+ * are idle in the other's model. The model only ever changes in the foreground
+ * (here at start-up, and in app_input_only), so the hand-over happens there, in
+ * the same tick as the change: a note arriving before it would be dropped. */
+static unsigned fg_model = ~0u;
+static void elements_follow_model(void) {
+    const unsigned model = controls.model;
+    if (fg_model == model) return;
+    const int was = fg_model == ELEMENTS_MODEL, now = model == ELEMENTS_MODEL;
+    fg_model = model;
+    if (was == now) return;
+    if (now) {                                  /* a few pointer writes: masked */
+        const unsigned irq = plat_lock();
+        elements_lend(surface_borrow_voices(elements_voice_bytes()));
+        plat_unlock(irq);
+    } else {                                    /* clears ~166 KB: Surface stays silent until it is done */
+        const unsigned irq = plat_lock();
+        elements_lend(0);
+        plat_unlock(irq);
+        surface_return_voices();
+    }
+}
+
+#ifndef PLAT_HOST
+/* The audio layer calls this when a block used over 90 % of its time: new
+ * Elements notes go back to sharing one voice for a while. Nothing already
+ * sounding is cut, so it never clicks. */
+static volatile unsigned overload_ticks;
+void app_overload(void) { overload_ticks = 64; }
+#endif
+
 void app_init(void) {
     elements_assets_ready(); elements_reset(); elements_preset(24);
     lfo_reset_sources();
@@ -348,6 +402,8 @@ void app_init(void) {
 #endif
     settings_load();                            /* over the defaults: what was set before the last power-off */
     perf_mode(1);
+    fg_model = ~0u;
+    elements_follow_model();
 }
 
 void app_panic(void) { panic_requested = 1; }
@@ -548,8 +604,10 @@ void app_render(int32_t *out, uint32_t frames, uint32_t gain) {
     unsigned fx_start = 0;
 #endif
     if (!bypass && controls.model == ELEMENTS_MODEL) {
+        /* 1.1: Elements goes through the chorus, delay and reverb like the other instruments (1.0 bypassed them). Both
+         * of its voices are finished by now, so CPU1 is free for the reverb stage below. */
         active_voices=elements_render(&modulated,audio,rings_right,frames);
-        reserve_depth=0; fx_reset(); fx_done=1;
+        reserve_depth=0;
     } else if (!bypass && controls.model >= FIRST_RINGS_MODEL) {
 #if FX_DUAL_CORE
         // CPU1 runs every effect stage right behind Rings, one 24-frame chunk at a
@@ -646,6 +704,11 @@ void app_render(int32_t *out, uint32_t frames, uint32_t gain) {
 
 void app_input_only(void) {
     settings_service();
+    elements_follow_model();
+#ifndef PLAT_HOST
+    if (overload_ticks) { --overload_ticks; elements_allow_second(0); }
+    else elements_allow_second(1);
+#endif
     surface_prepare_attack(rate_index);
     touch_poll();
     unsigned keys = touch_keys();
@@ -661,12 +724,19 @@ void app_input_only(void) {
     panel_octave = clamp(panel_octave + octave_step, -4, 4);
     if (octave_step) overlay_kind = 2;
 
-    if (down & ((1u << B_HOME) | (1u << B_EDIT))) page = page == PAGE_MODEL ? PAGE_MODEL2 : PAGE_MODEL;   /* HOME again: the second page */
-    if (down & (1u << B_FX)) {
-        if (controls.model == ELEMENTS_MODEL) page = page >= PAGE_EBOW && page < PAGE_ESETUP ? page + 1 : PAGE_EBOW;
-        else page = page == PAGE_FX ? PAGE_REVERB : page == PAGE_REVERB ? PAGE_DELAY :
-                    page == PAGE_DELAY ? PAGE_DELAY2 : PAGE_FX;   /* the second delay page: sync, and Ring/Sweep's extra controls */
+    /* 1.1: the Elements pages are under HOME, which in Elements steps MODEL -> MODEL 2 -> BOW -> STRIKE -> SETUP and round
+     * again (there is no BLOW page: the blown exciter is not used by any preset). EDIT keeps its two pages, so it is also
+     * the quick way back to MODEL. FX opens Effects, Reverb, Delay and Delay 2 on every instrument, Elements included. */
+    if (down & (1u << B_HOME)) {
+        if (controls.model == ELEMENTS_MODEL)
+            page = page == PAGE_MODEL ? PAGE_MODEL2 : page == PAGE_MODEL2 ? PAGE_EBOW :
+                   page == PAGE_EBOW ? PAGE_ESTRIKE : page == PAGE_ESTRIKE ? PAGE_ESETUP : PAGE_MODEL;
+        else page = page == PAGE_MODEL ? PAGE_MODEL2 : PAGE_MODEL;   /* HOME again: the second page */
     }
+    if (down & (1u << B_EDIT)) page = page == PAGE_MODEL ? PAGE_MODEL2 : PAGE_MODEL;
+    if (down & (1u << B_FX))
+        page = page == PAGE_FX ? PAGE_REVERB : page == PAGE_REVERB ? PAGE_DELAY :
+               page == PAGE_DELAY ? PAGE_DELAY2 : PAGE_FX;   /* the second delay page: sync, and Ring/Sweep's extra controls */
     if (down & (1u << B_LFO)) {                 /* LFO again steps through the four LFOs */
         if (page == PAGE_LFO) lfo_sel = (lfo_sel + 1u) % LFO_SLOTS;
         page = PAGE_LFO;
@@ -693,7 +763,7 @@ void app_input_only(void) {
     if (page == PAGE_BROWSER) {              /* K1 steps families (Elements is the seventh), K2 presets */
         preset_delta += k2;
         if (k1) {
-            int family = patch < 24 ? (int)patch / 4 : 6;
+            int family = patch < FIRST_ELEMENTS_PATCH ? (int)patch / 4 : 6;
             family = (family + SURFACE_MODELS + k1 % SURFACE_MODELS) % SURFACE_MODELS;
             preset_delta += (family < 6 ? family * 4 : 24) - (int)patch;
         }
@@ -707,7 +777,6 @@ void app_input_only(void) {
             controls = presets[patch].params;
             fx = presets[patch].effects;
             elements_preset(patch);
-            if (controls.model == ELEMENTS_MODEL && page >= PAGE_FX && page <= PAGE_DELAY2) page = PAGE_EBOW;
             if (page >= PAGE_EBOW && controls.model != ELEMENTS_MODEL) page = PAGE_MODEL;
             for (unsigned n = 0; n < LFO_SLOTS; ++n) {
                 lfoDepth[n] = lfoShape[n] = lfoTarget[n] = 0;
@@ -790,6 +859,7 @@ void app_input_only(void) {
         }
     }
     plat_unlock(irq);
+    elements_follow_model();   /* the model may just have changed */
 }
 
 #ifdef PLAT_HOST

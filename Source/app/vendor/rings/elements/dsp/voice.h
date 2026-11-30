@@ -59,6 +59,13 @@ class Voice {
   ~Voice() { }
   
   void Init();
+  // TEST22: this voice's random state and whether it may offload to CPU1.
+  // Both belong to the voice, not to the core that renders it.
+  void set_rng(uint32_t* state);
+  inline void set_cpu1(bool allowed) {
+    cpu1_ = allowed;
+    resonator_.set_cpu1(allowed);
+  }
   void Process(
       const Patch& patch,
       float frequency,
@@ -105,6 +112,8 @@ class Voice {
   Diffuser diffuser_;
   Resonator resonator_;
   String string_[kNumStrings];
+  uint32_t* rng_;
+  bool cpu1_;
   stmlib::DCBlocker dc_blocker_;
   
   float strength_;

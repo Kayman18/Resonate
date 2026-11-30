@@ -44,6 +44,32 @@ const size_t kMaxModes = 64;
 const size_t kMaxBowedModes = 8;
 const size_t kMaxDelayLineSize = 1024;
 
+// Each mode filter is five words that exactly one core writes during a block.
+typedef stmlib::Svf ModeFilter;
+
+// TEST22: one block's working set, and what the two cores hand between them.
+// One per resonator: two voices can be rendering at the same time, one on each
+// core, and in TEST21 (one voice) a single shared copy was enough.
+struct ModalScratch {
+  ModeFilter* f;
+  size_t split;      // CPU1 refreshes [0, split), renders [0, min(split, n))
+  size_t modes;      // audible modes
+  size_t odd;        // clock_divider_ & 1
+  size_t size;
+  uint32_t seq;      // CPU1 tags its progress with this
+  int bias;          // load-balancing correction; never changes the output
+  unsigned calm;
+  float partial[kMaxModes];
+  float resonance[kMaxModes];
+  float input[kMaxBlockSize];
+  float position[kMaxBlockSize];
+  float aux_position[kMaxBlockSize];
+};
+
+// Whether this resonator's voice may offload its low modes to CPU1. A voice
+// that is itself being rendered on CPU1, or that shares the block with a
+// second voice on CPU1, is told no and runs the original single-core loop.
+
 class Resonator {
  public:
   Resonator() { }
@@ -65,6 +91,8 @@ class Resonator {
       float* sides,
       size_t size);
   
+  inline void set_cpu1(bool allowed) { cpu1_ = allowed; }
+
   inline void set_frequency(float frequency) {
     frequency_ = frequency;
   }
@@ -134,10 +162,12 @@ class Resonator {
   float lfo_phase_;
 
   float bow_signal_;
+  bool cpu1_;
+  ModalScratch job_;
   
   size_t resolution_;
   
-  stmlib::Svf f_[kMaxModes];
+  ModeFilter f_[kMaxModes];
   stmlib::Svf f_bow_[kMaxBowedModes];
   stmlib::DelayLine<float, kMaxDelayLineSize> d_bow_[kMaxBowedModes];
   

@@ -1,0 +1,46 @@
+# 1.1: on Elements HOME steps MODEL, MODEL 2, BOW, STRIKE, SETUP; FX opens the effects pages as on every instrument.
+master 4096
+expect page 0
+tap HOME
+expect page 16
+tap HOME
+expect page 0
+tap FX
+expect page 3
+spin PRESET 24
+expect model 6
+expect page 3
+tap FX
+expect page 4
+tap FX
+expect page 5
+tap FX
+expect page 6
+tap FX
+expect page 3
+tap HOME
+expect page 0
+tap HOME
+expect page 16
+tap HOME
+expect page 17
+tap HOME
+expect page 19
+tap HOME
+expect page 20
+tap HOME
+expect page 0
+tap HOME
+tap HOME
+expect page 17
+tap EDIT
+expect page 0
+spin PRESET -25
+expect preset 38
+expect model 6
+spin PRESET 1
+expect preset 0
+expect model 0
+tap HOME
+tap HOME
+expect page 0

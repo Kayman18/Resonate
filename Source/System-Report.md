@@ -1,12 +1,17 @@
-# Resonate Elements 1.0 system report
+# Resonate Elements 1.1 system report
 
 | Linked region | Used bytes | Capacity bytes | Free bytes |
 | --- | ---: | ---: | ---: |
-| Application flash | 532,296 | 581,564 | 49,268 |
+| Application flash | 535,020 | 581,564 | 46,544 |
 | Elements asset area | 282,564 | 282,624 | 60 |
-| Static data RAM | 94,124 | 98,304 | 4,180 |
-| Executable SRAM (.ram_text + .voice_hot) | 12,024 | 24,576 | 12,552 |
-| DSP pool | 338,624 | 344,064 | 5,440 |
+| Static data RAM | 93,340 | 98,304 | 4,964 |
+| Executable SRAM (.ram_text + .voice_hot) | 12,128 | 24,576 | 12,448 |
+| DSP pool | 339,136 | 344,064 | 4,928 |
+
+1.1 makes Elements two-voice without a second voice-sized allocation. The second voice (about 110 KB) and one audio
+block of native samples per voice (7 KB) live in the 166,336-byte Surface voice area, which Elements borrows while it
+is the selected model. The pool grew by 512 bytes for the per-resonator block scratch, which moved there out of
+static RAM (784 bytes less). 1.1S (CPU0 only) is 529,060 application bytes and 92,764 of static RAM.
 
 1.0 adds the GP5 delays, the sequencer, four LFOs, Global Tune and saved settings to TEST21, and drops the boot
 splash (29 KB) and the screen saver (20 KB of artwork plus its code) to make room. The delay line takes 44,718 bytes

@@ -1,137 +1,215 @@
+# 1.1: the fifteen Elements presets: each loads, sounds, and falls silent on panic. The four from 1.0 are dry.
 master 4096
 spin PRESET 24
+expect preset 24
 expect model 6
-expect fx_mix 0
-expect fx_chorus 0
-wav elements-preset-01.wav
+expect fx_mix 14
+wav elements-preset-01-marimba.wav
 midi USB 90 3c 64
 wait 900
 midi USB 80 3c 00
 wait 700
 wavstop
+expect dsp_faults 0
 tap REC
 wait 70
 expect active_voices 0
 spin PRESET 1
+expect preset 25
 expect model 6
-expect fx_mix 0
-expect fx_chorus 0
-wav elements-preset-02.wav
+expect fx_mix 22
+wav elements-preset-02-vibraphone.wav
 midi USB 90 3c 64
 wait 900
 midi USB 80 3c 00
 wait 700
 wavstop
+expect dsp_faults 0
 tap REC
 wait 70
 expect active_voices 0
 spin PRESET 1
+expect preset 26
 expect model 6
-expect fx_mix 0
-expect fx_chorus 0
-wav elements-preset-03.wav
+expect fx_mix 12
+wav elements-preset-03-xylophone.wav
 midi USB 90 3c 64
 wait 900
 midi USB 80 3c 00
 wait 700
 wavstop
+expect dsp_faults 0
 tap REC
 wait 70
 expect active_voices 0
 spin PRESET 1
+expect preset 27
 expect model 6
 expect fx_mix 0
-expect fx_chorus 0
-wav elements-preset-04.wav
+wav elements-preset-04-steel-string.wav
 midi USB 90 3c 64
 wait 900
 midi USB 80 3c 00
 wait 700
 wavstop
+expect dsp_faults 0
 tap REC
 wait 70
 expect active_voices 0
 spin PRESET 1
+expect preset 28
 expect model 6
-expect fx_mix 0
-expect fx_chorus 0
-wav elements-preset-05.wav
+expect fx_mix 24
+wav elements-preset-05-tubular-bells.wav
 midi USB 90 3c 64
 wait 900
 midi USB 80 3c 00
 wait 700
 wavstop
+expect dsp_faults 0
 tap REC
 wait 70
 expect active_voices 0
 spin PRESET 1
+expect preset 29
 expect model 6
 expect fx_mix 0
-expect fx_chorus 0
-wav elements-preset-06.wav
+wav elements-preset-06-glass-needles.wav
 midi USB 90 3c 64
 wait 900
 midi USB 80 3c 00
 wait 700
 wavstop
+expect dsp_faults 0
 tap REC
 wait 70
 expect active_voices 0
 spin PRESET 1
+expect preset 30
 expect model 6
-expect fx_mix 0
-expect fx_chorus 0
-wav elements-preset-07.wav
+expect fx_mix 14
+wav elements-preset-07-kalimba.wav
 midi USB 90 3c 64
 wait 900
 midi USB 80 3c 00
 wait 700
 wavstop
+expect dsp_faults 0
 tap REC
 wait 70
 expect active_voices 0
 spin PRESET 1
+expect preset 31
 expect model 6
 expect fx_mix 0
-expect fx_chorus 0
-wav elements-preset-08.wav
+wav elements-preset-08-soft-cello.wav
 midi USB 90 3c 64
 wait 900
 midi USB 80 3c 00
 wait 700
 wavstop
+expect dsp_faults 0
 tap REC
 wait 70
 expect active_voices 0
 spin PRESET 1
+expect preset 32
 expect model 6
 expect fx_mix 0
-expect fx_chorus 0
-wav elements-preset-09.wav
+wav elements-preset-09-chord-lantern.wav
 midi USB 90 3c 64
 wait 900
 midi USB 80 3c 00
 wait 700
 wavstop
+expect dsp_faults 0
 tap REC
 wait 70
 expect active_voices 0
 spin PRESET 1
+expect preset 33
 expect model 6
-expect fx_mix 0
-expect fx_chorus 0
-wav elements-preset-10.wav
+expect fx_mix 20
+wav elements-preset-10-concert-harp.wav
 midi USB 90 3c 64
 wait 900
 midi USB 80 3c 00
 wait 700
 wavstop
+expect dsp_faults 0
 tap REC
 wait 70
 expect active_voices 0
-tap SEL
-shot elements-bank-last.png
-spin K2 -1
-tap SEL
-tap SEL
-shot elements-cpu.png
+spin PRESET 1
+expect preset 34
+expect model 6
+expect fx_mix 12
+wav elements-preset-11-nylon-guitar.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+expect dsp_faults 0
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect preset 35
+expect model 6
+expect fx_mix 18
+wav elements-preset-12-hammer-dulcimer.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+expect dsp_faults 0
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect preset 36
+expect model 6
+expect fx_mix 14
+wav elements-preset-13-koto.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+expect dsp_faults 0
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect preset 37
+expect model 6
+expect fx_mix 18
+wav elements-preset-14-glockenspiel.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+expect dsp_faults 0
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect preset 38
+expect model 6
+expect fx_mix 18
+wav elements-preset-15-celesta.wav
+midi USB 90 3c 64
+wait 900
+midi USB 80 3c 00
+wait 700
+wavstop
+expect dsp_faults 0
+tap REC
+wait 70
+expect active_voices 0
+spin PRESET 1
+expect preset 0
+expect model 0

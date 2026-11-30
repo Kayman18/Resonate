@@ -1,7 +1,7 @@
 #pragma once
 #include <stdint.h>
 
-enum { SURFACE_RELEASES = 14, SURFACE_PATCHES = 34, SURFACE_MODELS = 7, ELEMENTS_MODEL = 6, FIRST_RINGS_MODEL = 1, SURFACE_VOICES = 4,
+enum { SURFACE_RELEASES = 14, SURFACE_PATCHES = 39, FIRST_ELEMENTS_PATCH = 24, ELEMENTS_PRESETS = 15, SURFACE_MODELS = 7, ELEMENTS_MODEL = 6, FIRST_RINGS_MODEL = 1, SURFACE_VOICES = 4,
        SURFACE_TOUCH = 48, SURFACE_TOUCH_KEYS = 27, SURFACE_SOURCES = SURFACE_TOUCH + SURFACE_TOUCH_KEYS, SURFACE_RATE_COUNT = 4 };
 
 typedef struct {
@@ -23,6 +23,17 @@ void surface_bend(unsigned source, unsigned value);
 void surface_set_tune(int cents);
 void surface_sustain(unsigned source, unsigned enabled);
 void surface_panic(void);
+
+/* 1.1: Elements' second voice needs ~117 KB and the DSP pool has 5 KB free, so
+ * it borrows the Surface voice buffers, which are idle whenever Elements is
+ * the selected model. surface_borrow_voices is a few pointer writes and is
+ * called with the audio interrupt masked; it returns 0 if it cannot lend that
+ * many bytes. surface_return_voices clears and re-prepares the whole area, so
+ * it is called with interrupts enabled: until it has finished, Surface accepts
+ * no notes and reports no audio, and the interrupt renders silence. The voices
+ * come back exactly as boot leaves them. */
+void *surface_borrow_voices(unsigned bytes);
+void surface_return_voices(void);
 int surface_has_audio(void);
 unsigned surface_voice_count(void);
 void surface_render(float *out, unsigned frames);

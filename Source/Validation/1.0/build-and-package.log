@@ -1,0 +1,13 @@
+4 warnings generated.
+assets: pinned generated font and word headers
+loader: image 8236 B at 0x1c0a800, bss end 0x1c0f520
+loader: ota.bin 6952 B
+  ok    .ram_text: 929 insns, no calls
+  ok    no 64-bit multiply inlined beside a load
+  ok    Surface translated DSP uses software double helpers: ['__adddf3', '__cmpdf2', '__divdf3', '__eqdf2', '__extendsfdf2', '__gedf2']
+  ok    image 532296 B; RAM .data+.bss 94124 B of 98304; pool 338624 B of 344064
+  ok    register access: felucca-bsp only (device/, include/ and the app clean)
+parts    USB audio in, USB audio out, velocity and pressure  (not built in: Bluetooth MIDI, Bluetooth MIDI devices, WiFi)
+app      Source/app/build/surface.bin  532296 B
+loader   Source/app/build/loader/ota.bin  6952 B
+package  Source/app/build/surface-1.0.0.fwsc  610108 B, identity FM-1_15010000

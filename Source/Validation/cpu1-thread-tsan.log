@@ -1,7 +1,17 @@
-CPU1 as a pthread (tests/fx-reference/host_dc_pthread.cpp), gcc -fsanitize=thread, DC_JITTER=1 random CPU1 start delays
-elements-extra: EL_HASH f44d050a2e9697f3 133262 ThreadSanitizer warnings: 0
-elements-stress: EL_HASH f8d1e184101e87e2 58101 ThreadSanitizer warnings: 0
-elements-presets: EL_HASH 6813dd8a9ccc1cf6 32119 ThreadSanitizer warnings: 0
+CPU1 as a real pthread, gcc -fsanitize=thread, DC_JITTER=1 random start delays.
+Streams equal tests/elements-golden.txt.
 
-whole script suite under ThreadSanitizer:
-ThreadSanitizer warnings across the suite: 0
+elements-cpu2      EL_HASH 5568c3e2a33304d3 chunks 10008 V1 6d9b00d93d059d0e chunks 10008  ThreadSanitizer warnings: 0
+elements-presets   EL_HASH 4168520a0f0d1cab chunks 48167 V1 14650fb0739d0383 chunks 0  ThreadSanitizer warnings: 0
+elements-kept      EL_HASH 8794059098823bfb chunks 171318 V1 97cb135a54038fb9 chunks 41888  ThreadSanitizer warnings: 0
+elements-handover  EL_HASH 6c7d4d1c03344ca2 chunks 9429 V1 71bfd958a02fae46 chunks 4203  ThreadSanitizer warnings: 0
+elements           EL_HASH f531890ced62ba5c chunks 14840 V1 42a6ce31e6edae42 chunks 5039  ThreadSanitizer warnings: 0
+elements-pops      EL_HASH 58eaf7aa092f9be6 chunks 18019 V1 93187e08a50fe2bb chunks 8011  ThreadSanitizer warnings: 0
+usb-midi           EL_HASH f9e77caa810297a1 chunks 419 V1 0323866c90d4964c chunks 233  ThreadSanitizer warnings: 0
+elements-stress    EL_HASH 53f458e53763abcb chunks 58101 V1 ae7bb25362d96c5b chunks 38708  ThreadSanitizer warnings: 0
+seq                EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0  ThreadSanitizer warnings: 0
+rings              EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0  ThreadSanitizer warnings: 0
+effects            EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0  ThreadSanitizer warnings: 0
+delay              EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0  ThreadSanitizer warnings: 0
+elements-solo      EL_HASH a9a9f612fe31fac2 chunks 423885 V1 252c23b685fb9121 chunks 84798  ThreadSanitizer warnings: 0
+elements-extra     EL_HASH 310b6c0f0911652f chunks 133262 V1 ab2afd17b4f636b0 chunks 92601  ThreadSanitizer warnings: 0

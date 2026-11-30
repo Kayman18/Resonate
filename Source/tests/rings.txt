@@ -54,7 +54,7 @@ expect active_voices 0
 wav string-panic.wav
 wait 100
 wavstop
-spin PRESET 22
+spin PRESET 27
 expect model 0
 key 2 down
 wait 100

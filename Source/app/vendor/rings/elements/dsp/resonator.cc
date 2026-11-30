@@ -53,6 +53,9 @@ using namespace std;
 using namespace stmlib;
 
 void Resonator::Init() {
+  cpu1_ = false;
+  job_.bias = 0;
+  job_.calm = 0;
   for (size_t i = 0; i < kMaxModes; ++i) {
     f_[i].Init();
   }
@@ -222,34 +225,25 @@ void Resonator::ProcessReference(
 
 namespace {
 
-struct ModalJob {
-  stmlib::Svf* f;
-  size_t split;      // CPU1 refreshes [0, split), renders [0, min(split, n))
-  size_t modes;      // audible modes
-  size_t odd;        // clock_divider_ & 1
-  size_t size;
-  float partial[kMaxModes];
-  float resonance[kMaxModes];
-  float input[kMaxBlockSize];
-  float position[kMaxBlockSize];
-  float aux_position[kMaxBlockSize];
-};
-
-struct ModalProgress {
+// Written only by CPU1. TEST21 also had CPU0 reset `samples` before each
+// job; now CPU0 never writes here and waits for its own block's sequence
+// number instead.
+struct alignas(64) ModalProgress {
   float center[kMaxBlockSize];   // CPU1's running sums after its last mode
   float side[kMaxBlockSize];
-  uint32_t samples;              // how many of them are published
+  uint32_t samples;              // (seq << 5) | samples published
 };
 
-ModalJob modal_job __attribute__((aligned(64)));
-ModalProgress modal_progress __attribute__((aligned(64)));
-
-// Device load balancing; the output does not depend on it.
-int modal_bias;
-unsigned modal_calm;
+// Only a voice that is allowed to offload writes here, and the adapter allows
+// at most one voice per block (the other core is then rendering the second
+// voice), so one handoff area is enough.
+ModalProgress modal_progress;
+uint32_t modal_seq;
 #ifdef PLAT_HOST
-int modal_fuzz = -1;
-uint32_t modal_fuzz_state = 12345u;
+// Read once at start-up, before either core runs.
+const char* const modal_fuzz_env = getenv("EL_SPLIT_FUZZ");
+const int modal_fuzz = modal_fuzz_env ? 1 : 0;
+uint32_t modal_fuzz_state = modal_fuzz_env ? (static_cast<uint32_t>(atoi(modal_fuzz_env)) | 1u) : 12345u;
 #endif
 
 #ifdef PLAT_HOST
@@ -280,9 +274,10 @@ const uint32_t kModalPatience = 1u << 21;
 struct ModalKernel {
   // CPU1: modes [0, split).
   static ELEMENTS_HOT void Remote(void* argument) {
-    ModalJob& j = *static_cast<ModalJob*>(argument);
+    ModalScratch& j = *static_cast<ModalScratch*>(argument);
     ModalProgress& p = modal_progress;
-    stmlib::Svf* f = j.f;
+    ModeFilter* f = j.f;
+    const uint32_t tag = (j.seq & 0x07FFFFFFu) << 5;
     const size_t split = j.split, odd = j.odd;
     const size_t modes = split < j.modes ? split : j.modes;
     for (size_t i = 0; i < split; ++i) {
@@ -307,7 +302,7 @@ struct ModalKernel {
       }
       p.center[t] = sum_center;
       p.side[t] = sum_side;
-      ModalPublish(&p.samples, static_cast<uint32_t>(t + 1));
+      ModalPublish(&p.samples, tag | static_cast<uint32_t>(t + 1));
     }
   }
 
@@ -316,15 +311,16 @@ struct ModalKernel {
   // number of polls spent waiting for CPU1, or ~0u if it gave up.
   static ELEMENTS_HOT uint32_t Local(
       Resonator* r,
-      const ModalJob* j,
+      const ModalScratch* j,
       bool remote,
       size_t num_banded_wg,
       const float* bow_strength,
       float* center,
       float* sides) {
-    stmlib::Svf* f = r->f_;
+    ModeFilter* f = r->f_;
     const size_t split = j->split, modes = j->modes;
     const ModalProgress& p = modal_progress;
+    const uint32_t tag = (j->seq & 0x07FFFFFFu) << 5;
     uint32_t polls = 0;
     for (size_t t = 0; t < j->size; ++t) {
       CosineOscillator amplitudes;
@@ -343,7 +339,9 @@ struct ModalKernel {
           amplitudes.Next();
           aux_amplitudes.Next();
         }
-        while (ModalPublished(&p.samples) <= t) {
+        for (;;) {
+          const uint32_t v = ModalPublished(&p.samples);
+          if ((v & ~31u) == tag && (v & 31u) > t) break;
           if (++polls >= kModalPatience) return ~0u;
         }
         sum_center = p.center[t];
@@ -376,7 +374,7 @@ struct ModalKernel {
 namespace {
 // SRAM and flash are out of each other's direct call range.
 void (*volatile modal_remote)(void*) = ModalKernel::Remote;
-uint32_t (*volatile modal_local)(Resonator*, const ModalJob*, bool, size_t,
+uint32_t (*volatile modal_local)(Resonator*, const ModalScratch*, bool, size_t,
     const float*, float*, float*) = ModalKernel::Local;
 }  // namespace
 
@@ -429,7 +427,7 @@ void Resonator::Process(
     ProcessReference(bow_strength, in, center, sides, size);
     return;
   }
-  ModalJob& j = modal_job;
+  ModalScratch& j = job_;
   const size_t end = min(kMaxModes, resolution_);
   size_t num_modes = PrepareFilters(j.partial, j.resonance, end);
   size_t num_banded_wg = min(kMaxBowedModes, num_modes);
@@ -438,22 +436,17 @@ void Resonator::Process(
   // waveguides cost, CPU1 slightly lighter so that it stays ahead.
   int split = num_modes < 4
       ? 0
-      : (5 * (static_cast<int>(num_modes) + 11)) / 9 - 1 + modal_bias;
+      : (5 * (static_cast<int>(num_modes) + 11)) / 9 - 1 + j.bias;
 #if !ELEMENTS_DUAL_CORE
   split = 0;
 #endif
 #ifdef PLAT_HOST
-  if (modal_fuzz < 0) {
-    const char* e = getenv("EL_SPLIT_FUZZ");
-    modal_fuzz = e ? 1 : 0;
-    if (e) modal_fuzz_state = static_cast<uint32_t>(atoi(e)) | 1u;
-  }
   if (modal_fuzz) {
     modal_fuzz_state = modal_fuzz_state * 1664525u + 1013904223u;
     split = static_cast<int>((modal_fuzz_state >> 8) % (end + 2));
   }
 #endif
-  if (split < 0) split = 0;
+  if (split < 0 || !cpu1_) split = 0;
   if (split > static_cast<int>(end)) split = static_cast<int>(end);
   const size_t first = static_cast<size_t>(split);
 
@@ -500,7 +493,7 @@ void Resonator::Process(
   const bool remote = first > 0;
   bool submitted = false;
   if (remote) {
-    modal_progress.samples = 0;
+    j.seq = ++modal_seq;
     submitted = dc_submit(modal_remote, &j);
     if (!submitted) modal_remote(&j);
   }
@@ -510,13 +503,13 @@ void Resonator::Process(
     if (!ok) {
       // CPU1 failed mid-block (dc_wait has stopped it): this block is lost.
       for (size_t t = 0; t < size; ++t) center[t] = sides[t] = 0.0f;
-      modal_bias = 0;
+      j.bias = 0;
     } else if (polls) {
-      if (modal_bias > -24) --modal_bias;    // CPU0 waited: CPU1 has too much
-      modal_calm = 0;
-    } else if (++modal_calm >= 8) {
-      if (modal_bias < 24) ++modal_bias;     // probe for a better split
-      modal_calm = 0;
+      if (j.bias > -24) --j.bias;    // CPU0 waited: CPU1 has too much
+      j.calm = 0;
+    } else if (++j.calm >= 8) {
+      if (j.bias < 24) ++j.bias;     // probe for a better split
+      j.calm = 0;
     }
   }
 }

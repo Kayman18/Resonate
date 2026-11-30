@@ -59,6 +59,7 @@ static SurfaceVoice states[2 * SURFACE_VOICES] __attribute__((section(".pool"), 
 struct Spare { SurfaceVoice *voice; volatile unsigned rate; };
 static Spare spares[SURFACE_VOICES];
 static unsigned prepareCursor;
+static bool voicesLent;   // 1.1: states[] is Elements' for now
 
 static float bends[SURFACE_SOURCES];
 static float tuneRatio = 1.f;   /* global tune (GLO page), applied to every voice's pitch */
@@ -121,6 +122,7 @@ void surface_init(void) {
 }
 
 void surface_prepare_attack(unsigned index) {
+    if (voicesLent) return;   // 1.1: Elements owns states[]
     if (index >= SURFACE_RATE_COUNT) return;
     const unsigned rate = rates[index].hz;
     for (unsigned n = 0; n < SURFACE_VOICES; ++n) {
@@ -168,6 +170,7 @@ void surface_set(const SurfaceParams *settings) {
 }
 
 void surface_note(unsigned source, unsigned note, unsigned velocity) {
+    if (voicesLent) return;   // 1.1: Elements owns states[]
     Slot* choice = nullptr;
     for (unsigned i = 0; i < SURFACE_VOICES; ++i) {
         auto& slot = slots[i];
@@ -205,6 +208,38 @@ void surface_panic(void) {
     for (auto& slot : slots) slot.stop();
 }
 
+void *surface_borrow_voices(unsigned bytes) {
+    if (voicesLent || bytes > sizeof states) return nullptr;
+    voicesLent = true;
+    for (unsigned i = 0; i < SURFACE_VOICES; ++i) {
+        slots[i].stop();
+        slots[i].residual = slots[i].last = 0.f;
+        slots[i].prepared = false;
+        slots[i].dsp = &states[i];
+        spares[i] = Spare{&states[SURFACE_VOICES + i], 0};
+    }
+    return states;
+}
+
+void surface_return_voices(void) {
+    if (!voicesLent) return;
+    // A voice's cold state is all zeroes plus clear(): .pool is zeroed at boot
+    // and surface_init() relies on that. clear() alone does not reinitialise
+    // every field, so a voice left holding Elements' bytes can go non-finite
+    // and stop itself. Put the memory back the way boot left it.
+    memset(states, 0, sizeof states);
+    for (unsigned i = 0; i < SURFACE_VOICES; ++i) {
+        slots[i].stop();
+        slots[i].residual = slots[i].last = 0.f;
+        slots[i].prepared = false;
+        slots[i].dsp = &states[i];
+        spares[i] = Spare{&states[SURFACE_VOICES + i], 0};
+    }
+    voicesLent = false;
+    for (unsigned i = 0; i < SURFACE_VOICES; ++i) surface_prepare_attack(rateIndex);
+    surface_panic();
+}
+
 unsigned surface_voice_count(void) {
     unsigned count = 0;
     for (const auto& slot : slots) count += slot.active;
@@ -212,6 +247,7 @@ unsigned surface_voice_count(void) {
 }
 
 int surface_has_audio(void) {
+    if (voicesLent) return 0;   // 1.1: Elements owns states[]
     for (const auto& slot : slots)
         if (slot.active || slot.residual != 0.f) return 1;
     return 0;

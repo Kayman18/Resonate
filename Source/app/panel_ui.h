@@ -68,6 +68,9 @@ static const felucca_font_t *fit_value_font(const char *text) {
     return text_w(&FONT_M, text) <= CARD_W - 16 ? &FONT_M : &FONT_S;
 }
 
+/* 1.1: what boot shows before the first page: the page background, and nothing else. */
+void app_splash(void) { lcd_fill(0, 0, 240, 240, SF_BG); }
+
 /* Full-screen overlay: the name of the page you just chose, shown before the page itself is drawn. */
 static void draw_overlay(const char *title, const char *sub) {
     const felucca_font_t *f = text_w(&APP_BIG_FONT, title) <= 228 ? &APP_BIG_FONT : &FONT_M;
@@ -87,11 +90,10 @@ static void draw_overlay(const char *title, const char *sub) {
 
 static void preset_browser(void) {
     static const char *const family[] = {"SILK PLUCK", "MODAL", "SYMPATHETIC", "STRING", "MALLET", "DOUBLE STRING", "ELEMENTS"};
-    unsigned group = patch / 4;
-    if (group > 6) group = 6;
+    const unsigned group = patch / 4;                 /* four to a screen; Elements (25-39) fills the last four screens */
     for (unsigned top = 0; top < 30; top += 16) {
         panel_strip(240, 30 - top < 16 ? 30 - top : 16, top, SF_BG);
-        cv_text(8, 3, &FONT_M, family[group], SF_BRASS);
+        cv_text(8, 3, &FONT_M, family[group > 6 ? 6 : group], SF_BRASS);
         cv_blit(0, 2 + top);
     }
     for (unsigned row = 0; row < 4; ++row) {
@@ -261,7 +263,8 @@ void app_frame(void) {
             title[n] = 0;
             strcpy(sub, "PRESET ");
             panel_number(sub + 7, patch + 1);
-            strcat(sub, " OF 24");
+            strcat(sub, " OF ");
+            panel_number(sub + strlen(sub), SURFACE_PATCHES);
         } else if (kind == 3) {
             strcpy(title, overlay_play ? "SEQ PLAY" : "SEQ STOP");
         } else {

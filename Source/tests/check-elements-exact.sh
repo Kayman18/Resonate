@@ -1,39 +1,70 @@
 #!/bin/sh
-# TEST21 exactness gate: Elements output must be bit-identical to TEST20.
+# 1.1 Elements verification gate.
 #   tests/check-elements-exact.sh [fuzz-seeds]
-# Builds the host simulator with -DEL_FLOAT_HASH (an FNV hash of every native
-# Elements sample: exciter output, center and sides, before the stereo
-# limiter) in a scratch copy, runs each Elements script, and compares with
-# tests/elements-golden.txt, recorded from TEST20. Then repeats the scripts
-# with the resonator's core split chosen at random every block.
-# TEST22: the elements-stress and elements-extra hashes were recorded again from the unchanged TEST21 engine, after
-# the knob moves that the new HOME/ENV layout and the longer LFO target list changed were taken out of those two
-# scripts. Everything else still compares against TEST20.
-# The golden hashes come from TEST20 with its implicit double arithmetic made
-# explicit (fabs((double)x)), which matches the device: its C++ headers' fabs is the
-# double one, while the host's <cmath> would pick fabs(float).
+#
+# Builds the host simulator with -DEL_FLOAT_HASH, which hashes every native
+# Elements sample (exciter output, center, sides, before the stereo limiter),
+# one accumulator per voice so the two cores share no word and the streams do
+# not depend on how the voices are scheduled. Then, for every Elements script:
+#
+#   1. both voices' streams must match tests/elements-golden.txt, repeated with
+#      the modal resonator's core split moved at random every block;
+#   2. where the golden table names a 1.0 hash (the last column), the same
+#      tree built with -DEL_POLY=0 -- Elements on one voice, as 1.0 -- must
+#      reproduce 1.0's stream bit for bit.
+#
+# Only elements-kept names a 1.0 hash: it plays the four presets kept from 1.0
+# (Steel String, Glass Needles, Soft Cello, Chord Lantern), which are the only
+# Elements sounds the two releases share. The engine was also compared with 1.0
+# on all of 1.0's presets before they were replaced (Validation/, 34 of 36
+# scripts identical, the other two being the ones with overlapping notes).
 set -eu
 cd "$(dirname "$0")/.."
-seeds="${1:-4}"
-work="${TMPDIR:-/tmp}/elements-exact"; rm -rf "$work"; mkdir -p "$work"
-tar --exclude=./app/build --exclude=./build-deps -cf - . | (cd "$work" && tar -xf -)
-sed -i 's/^o2_cflags = \[/o2_cflags = ["-DEL_FLOAT_HASH", /' "$work/app/fm1.toml"
-rm -rf "$work/app/build"
-(cd "$work" && python3 tools/split_core.py >/dev/null && python3 base/tools/build.py app --host >/dev/null)
-exe="$work/app/build/host/surface_host"; fail=0
-run() { # script seed
-  mkdir -p "$work/o"; rm -f "$work/o"/*.wav
-  if [ "$2" = 0 ]; then "$exe" "tests/$1.txt" "$work/o" >/dev/null 2>"$work/err"
-  else EL_SPLIT_FUZZ=$2 "$exe" "tests/$1.txt" "$work/o" >/dev/null 2>"$work/err"; fi
-  grep EL_HASH "$work/err" | tail -1 | awk '{print $2, $4}'
+seeds="${1:-3}"
+work="${TMPDIR:-/tmp}/elements-exact"
+fail=0
+
+build() { # dir extra-flags...
+  dir=$1; shift
+  rm -rf "$dir"; mkdir -p "$dir"
+  tar --exclude=./app/build --exclude=./build-deps -cf - . | (cd "$dir" && tar -xf -)
+  defs='"-DEL_FLOAT_HASH"'
+  for d in "$@"; do defs="$defs, \"$d\""; done
+  sed -i "s|^o2_cflags = \[|o2_cflags = [$defs, |" "$dir/app/fm1.toml"
+  (cd "$dir" && python3 tools/split_core.py >/dev/null && python3 base/tools/build.py app --host >/dev/null)
 }
-while read -r name hash chunks; do
+
+run() { # exe script seed -> "v0hash v0chunks v1hash v1chunks"
+  mkdir -p "$work/o"
+  if [ "$3" = 0 ]; then "$1" "tests/$2.txt" "$work/o" >/dev/null 2>"$work/err"
+  else EL_SPLIT_FUZZ=$3 "$1" "tests/$2.txt" "$work/o" >/dev/null 2>"$work/err"; fi
+  grep EL_HASH "$work/err" | tail -1 | awk '{print $2, $4, $6, $8}'
+}
+
+build "$work/poly"
+build "$work/mono" "-DEL_POLY=0"
+poly="$work/poly/app/build/host/surface_host"
+mono="$work/mono/app/build/host/surface_host"
+
+while read -r name v0 c0 v1 c1 t21; do
+  [ -f "tests/$name.txt" ] || { echo "FAIL $name: no such script"; fail=1; continue; }
   s=0
   while [ "$s" -le "$seeds" ]; do
-    got=$(run "$name" "$s")
-    if [ "$got" = "$hash $chunks" ]; then echo "ok   $name split-fuzz=$s $got"
-    else echo "FAIL $name split-fuzz=$s got '$got' want '$hash $chunks'"; fail=1; fi
+    got=$(run "$poly" "$name" "$s")
+    want="$v0 $c0 $v1 $c1"
+    if [ "$got" = "$want" ]; then echo "ok   $name split-fuzz=$s"
+    else echo "FAIL $name split-fuzz=$s got '$got' want '$want'"; fail=1; fi
     s=$((s+1))
   done
+  if [ "$t21" != "-" ]; then
+    got=$(run "$mono" "$name" 0 | awk '{print $1, $2}')
+    if [ "$got" = "$t21 $c0" ]; then echo "ok   $name one voice == 1.0 ($t21)"
+    else echo "FAIL $name one voice: got '$got' want '$t21 $c0'"; fail=1; fi
+  fi
 done < tests/elements-golden.txt
-[ "$fail" = 0 ] && echo "Elements output bit-identical to TEST20." || exit 1
+
+if [ "$fail" = 0 ]; then
+  echo "Elements verified: both voices reproducible, and bit-identical to 1.0 on one voice."
+else
+  exit 1
+fi

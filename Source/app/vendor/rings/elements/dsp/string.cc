@@ -34,6 +34,7 @@
 #include "stmlib/dsp/parameter_interpolator.h"
 #include "stmlib/dsp/units.h"
 #include "stmlib/utils/random.h"
+#include "elements/dsp/rng.h"
 
 #include "elements/dsp/dsp.h"
 #include "elements/resources.h"
@@ -64,6 +65,7 @@ void String::Init(bool enable_dispersion) {
   curved_bridge_ = 0.0f;
   previous_damping_compensation_ = 0.0f;
   ap_gain_valid_ = false;
+  rng_state_ = NULL;
   
   out_sample_[0] = out_sample_[1] = 0.0f;
   aux_sample_[0] = aux_sample_[1] = 0.0f;
@@ -237,9 +239,9 @@ void String::ProcessInternal(
 }
 
 void String::Process(const float* in, float* out, float* aux, size_t size) {
-  uint32_t rng = Random::state();
+  uint32_t rng = rng_state_ ? *rng_state_ : stmlib::Random::state();
   Process(in, out, aux, size, &rng, true);
-  Random::Seed(rng);
+  if (rng_state_) *rng_state_ = rng; else stmlib::Random::Seed(rng);
 }
 
 void String::Process(const float* in, float* out, float* aux, size_t size,

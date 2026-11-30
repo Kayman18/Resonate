@@ -1,0 +1,6 @@
+bright 6 kHz sine at 60% FS, clean:        7
+bright 12 kHz sine at 90% FS, clean:       11
+200 Hz sine at 50% + one-sample tick 10%:  3
+200 Hz sine at 50% + step of 10% FS:       3
+2 kHz sine at 30% + step of 25% FS:        3
+silence then step to 5% FS:               3

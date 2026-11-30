@@ -97,6 +97,8 @@ class String {
   ~String() { }
   
   void Init(bool enable_dispersion);
+  // TEST22: the voice's random state (null = stmlib::Random, voice 0).
+  inline void set_rng(uint32_t* state) { rng_state_ = state; }
   void Process(const float* in, float* out, float* aux, size_t size);
   // TEST21: the same with the dispersion noise drawn from *rng (an
   // stmlib::Random state, advanced exactly as Random::GetFloat would), and
@@ -162,6 +164,7 @@ class String {
   float aux_sample_[2];
   
   float curved_bridge_;
+  uint32_t* rng_state_;
 
   // TEST21: the all-pass gain of the last dispersion value (bit pattern).
   uint32_t ap_gain_key_;

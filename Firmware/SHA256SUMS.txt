@@ -1,3 +1,3 @@
-72fddf7947d2b425d99c73fcb220623127e55e0d922e20661a6cc4fb52952a58  Resonate-Elements-1.0-M-Flasher.bin
-21ad552bb9e8e16e31c01327efbde9f1fa68018fee1a3e5d43e30223a1a1be96  Resonate-Elements-1.0.fwsc
-88f1f5a0ffa4fd5075c03ad29fc9f37bdb75745f05aae88760f53dbb68ca3a7e  Resonate-Elements-1.0S.fwsc
+94ed48b1589fa38ce2dae6b059c23870b4b63840d7ed0a1abddc29634fedb13a  Resonate-Elements-1.1-M-Flasher.bin
+ba941d48786dec18c8a2bb8b00b8ab8326bb27b05be14a3cceee4fe32c9527ca  Resonate-Elements-1.1.fwsc
+e76cc197574b579ac3359ce5169b14494f890ea5905db630deae378d3756f280  Resonate-Elements-1.1S.fwsc

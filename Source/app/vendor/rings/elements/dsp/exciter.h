@@ -33,6 +33,7 @@
 #include "stmlib/dsp/dsp.h"
 #include "stmlib/dsp/filter.h"
 #include "stmlib/utils/random.h"
+#include "elements/dsp/rng.h"
 
 namespace elements {
 
@@ -60,6 +61,9 @@ class Exciter {
   ~Exciter() { }
   
   void Init();
+
+  // TEST22: the voice's random state (null = stmlib::Random, voice 0).
+  inline void set_rng(uint32_t* state) { rng_state_ = state; }
   
   inline void set_signature(float signature) {
     signature_ = signature;
@@ -102,11 +106,16 @@ class Exciter {
   void ProcessFlow(const uint8_t, float*, size_t);
   void ProcessNoise(const uint8_t, float*, size_t);
   
+  uint32_t* rng_state_;
+
  private:
   float GetPulseAmplitude(float cutoff);
 
-  inline float RandomSample() const {
-    return static_cast<float>(stmlib::Random::GetWord()) / 4294967296.0f;
+  inline float RandomSample() {
+    return Rng(rng_state_).GetFloat();
+  }
+  inline uint32_t RandomWord() {
+    return Rng(rng_state_).GetWord();
   }
 
   ExciterModel model_;

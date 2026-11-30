@@ -4,7 +4,7 @@ expect preset 24
 expect model 6
 expect elements_assets 1
 expect fx_chorus 0
-expect fx_mix 0
+expect fx_mix 14
 expect active_voices 0
 shot elements-main.png
 wav elements-mallet.wav
@@ -17,22 +17,36 @@ expect active_voices 1
 tap REC
 wait 70
 expect active_voices 0
-spin PRESET 1
-expect elements_bow 75
+spin PRESET 7
+expect preset 31
+expect elements_bow 70
+expect fx_mix 0
 wav elements-bow.wav
 midi TRS 90 39 64
 wait 800
 midi TRS 80 39 00
 wait 600
 wavstop
-tap FX
+tap HOME
+expect page 16
+tap HOME
+expect page 17
 shot elements-bow.png
-tap FX
-shot elements-blow.png
-tap FX
+tap HOME
+expect page 19
 shot elements-strike.png
-tap FX
+tap HOME
+expect page 20
 shot elements-setup.png
+tap FX
+expect page 3
+shot elements-fx.png
+tap HOME
+tap HOME
+tap HOME
+tap HOME
+tap HOME
+expect page 20
 spin PRESET 1
 wav elements-breath.wav
 key 7 down
@@ -56,10 +70,7 @@ wait 300
 midi USB b0 40 00
 wait 300
 wavstop
-tap FX
-tap FX
-tap FX
-tap FX
+expect page 20
 spin K3 1
 wav elements-strings.wav
 midi USB 90 43 64
@@ -70,7 +81,8 @@ wavstop
 tap REC
 wait 70
 expect active_voices 0
-spin PRESET 7
+spin PRESET 6
+expect preset 0
 expect model 0
 wav returned-surface.wav
 key 7 down

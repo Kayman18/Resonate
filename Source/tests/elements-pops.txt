@@ -1,0 +1,17 @@
+# 1.1: one held note in the Tubular Bells slot (Bronze Ritual in 1.0, where this read 200,000 pops) is clean output.
+master 4096
+spin PRESET 28
+expect model 6
+tap GLO
+wav bronze.wav
+midi USB 90 3c 7f
+wait 3000
+expect pops 0
+midi USB 80 3c 00
+wait 2000
+midi USB 90 54 7f
+wait 3000
+expect pops 0
+midi USB 80 54 00
+wait 1000
+wavstop

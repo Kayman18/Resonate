@@ -1,0 +1,160 @@
+Per script: Elements float hash per voice, md5 of all WAVs, failed expectations.
+
+== 1.0 engine with 1.1's navigation, splash and click watch (the reference):
+bank | no-elements | wav 295bab9a6cee1f68 | fails 0
+delay | no-elements | wav d41d8cd98f00b204 | fails 0
+delay_switch | no-elements | wav d41d8cd98f00b204 | fails 0
+effects | no-elements | wav 630ed0ad885b9f09 | fails 0
+elements-cpu | EL_HASH 97114472f7a49a57 chunks 10008 | wav d41d8cd98f00b204 | fails 0
+elements-cpu2 | EL_HASH 234730821037dd22 chunks 10008 | wav d41d8cd98f00b204 | fails 0
+elements-extra | EL_HASH a9a7ed34737c81fa chunks 133262 | wav a647bf169c08d8e0 | fails 0
+elements-handover | EL_HASH ef4c6b042ad603f4 chunks 9429 | wav 91d60a210ee50edc | fails 0
+elements-home | no-elements | wav d41d8cd98f00b204 | fails 0
+elements-pops | EL_HASH a2fbe728a4e6ba5b chunks 18019 | wav 9dec75ae638cb252 | fails 0
+elements-presets | EL_HASH 6813dd8a9ccc1cf6 chunks 32119 | wav 72d642cd6c291326 | fails 0
+elements-solo | EL_HASH 907bafa3aac9828c chunks 423885 | wav 3b11a377e9ee04ea | fails 0
+elements-stress | EL_HASH 581f6d700aa603bf chunks 73844 | wav 7ce6ee5a28f4dfa5 | fails 0
+elements | EL_HASH d6adc8ffaf03f0ff chunks 14538 | wav ca4f513c01e79611 | fails 0
+fm1-smoke | no-elements | wav 2514c002b6907ea2 | fails 0
+four-voices | no-elements | wav 913c57697e1224a9 | fails 0
+glo | no-elements | wav d41d8cd98f00b204 | fails 0
+high-notes | no-elements | wav 555242b70d1f91e6 | fails 0
+home2 | no-elements | wav d41d8cd98f00b204 | fails 0
+idle-recovery | no-elements | wav 5084eb5d727e964c | fails 0
+lfo-chord | no-elements | wav b4e392c1a7ccdf99 | fails 0
+lfo4 | no-elements | wav d41d8cd98f00b204 | fails 0
+lfo_new | no-elements | wav d41d8cd98f00b204 | fails 0
+lfo_targets | no-elements | wav d41d8cd98f00b204 | fails 0
+new-resonators | no-elements | wav bb6e1f0e6e67b30a | fails 0
+octave | no-elements | wav d41d8cd98f00b204 | fails 0
+overlay | no-elements | wav d41d8cd98f00b204 | fails 0
+pops | no-elements | wav d41d8cd98f00b204 | fails 0
+reserve-recovery | no-elements | wav b23904def333dc96 | fails 0
+rings | no-elements | wav 4e1a232eaabeb8cf | fails 0
+seq | no-elements | wav 36db187c58779519 | fails 0
+seq_octave | no-elements | wav d41d8cd98f00b204 | fails 0
+settings | no-elements | wav d41d8cd98f00b204 | fails 0
+slide | no-elements | wav a776d207f21e12de | fails 0
+strum_sync | no-elements | wav d41d8cd98f00b204 | fails 0
+two-voices-high | no-elements | wav a4d2a09281a2f855 | fails 0
+uboot | no-elements | wav d41d8cd98f00b204 | fails 0
+usb-midi | EL_HASH 0bd7ef32797bf441 chunks 419 | wav d41d8cd98f00b204 | fails 0
+
+== 1.1 (two voices):
+bank | no-elements | wav 295bab9a6cee1f68 | fails 0
+delay | no-elements | wav d41d8cd98f00b204 | fails 0
+delay_switch | no-elements | wav d41d8cd98f00b204 | fails 0
+effects | no-elements | wav 630ed0ad885b9f09 | fails 0
+elements-cpu | EL_HASH 97114472f7a49a57 chunks 10008 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+elements-cpu2 | EL_HASH 97114472f7a49a57 chunks 10008 V1 234730821037dd22 chunks 10008 | wav d41d8cd98f00b204 | fails 0
+elements-extra | EL_HASH 21686e417aa250f0 chunks 133262 V1 26679092248bc98c chunks 92137 | wav 9157b471ad22ffe8 | fails 0
+elements-handover | EL_HASH 0cf083e40665d444 chunks 9429 V1 8e5f9b088374e685 chunks 4203 | wav 572718860b55f6b5 | fails 0
+elements-home | no-elements | wav d41d8cd98f00b204 | fails 0
+elements-pops | EL_HASH 9b332340f92417ca chunks 18019 V1 43c4826588798e22 chunks 8011 | wav c6c7a1febb6e7f82 | fails 0
+elements-presets | EL_HASH 6813dd8a9ccc1cf6 chunks 32119 V1 14650fb0739d0383 chunks 0 | wav 72d642cd6c291326 | fails 0
+elements-solo | EL_HASH e101069422fe651a chunks 423885 V1 4fa9489db5e6be92 chunks 42422 | wav b69301bee0b7aa33 | fails 0
+elements-stress | EL_HASH c2963e69c792a16e chunks 73844 V1 fe4721a3ded5937a chunks 57005 | wav 2c45b23f8852be73 | fails 0
+elements | EL_HASH 7fb8752a280559fa chunks 14538 V1 ec676708a7d1774f chunks 5689 | wav 83083f58f9365a66 | fails 0
+fm1-smoke | no-elements | wav 2514c002b6907ea2 | fails 0
+four-voices | no-elements | wav 913c57697e1224a9 | fails 0
+glo | no-elements | wav d41d8cd98f00b204 | fails 0
+high-notes | no-elements | wav 555242b70d1f91e6 | fails 0
+home2 | no-elements | wav d41d8cd98f00b204 | fails 0
+idle-recovery | no-elements | wav 5084eb5d727e964c | fails 0
+lfo-chord | no-elements | wav b4e392c1a7ccdf99 | fails 0
+lfo4 | no-elements | wav d41d8cd98f00b204 | fails 0
+lfo_new | no-elements | wav d41d8cd98f00b204 | fails 0
+lfo_targets | no-elements | wav d41d8cd98f00b204 | fails 0
+new-resonators | no-elements | wav bb6e1f0e6e67b30a | fails 0
+octave | no-elements | wav d41d8cd98f00b204 | fails 0
+overlay | no-elements | wav d41d8cd98f00b204 | fails 0
+pops | no-elements | wav d41d8cd98f00b204 | fails 0
+reserve-recovery | no-elements | wav b23904def333dc96 | fails 0
+rings | no-elements | wav 4e1a232eaabeb8cf | fails 0
+seq | no-elements | wav 36db187c58779519 | fails 0
+seq_octave | no-elements | wav d41d8cd98f00b204 | fails 0
+settings | no-elements | wav d41d8cd98f00b204 | fails 0
+slide | no-elements | wav a776d207f21e12de | fails 0
+strum_sync | no-elements | wav d41d8cd98f00b204 | fails 0
+two-voices-high | no-elements | wav a4d2a09281a2f855 | fails 0
+uboot | no-elements | wav d41d8cd98f00b204 | fails 0
+usb-midi | EL_HASH 1772a2dc7cffa07d chunks 419 V1 f58bfd8dd4038b63 chunks 233 | wav d41d8cd98f00b204 | fails 0
+
+== 1.1 built -DEL_POLY=0 (one voice): identical to the reference except elements and elements-stress,
+   the two scripts with overlapping Elements notes:
+bank | no-elements | wav 295bab9a6cee1f68 | fails 0
+delay | no-elements | wav d41d8cd98f00b204 | fails 0
+delay_switch | no-elements | wav d41d8cd98f00b204 | fails 0
+effects | no-elements | wav 630ed0ad885b9f09 | fails 0
+elements-cpu | EL_HASH 97114472f7a49a57 chunks 10008 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+elements-cpu2 | EL_HASH 234730821037dd22 chunks 10008 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+elements-extra | EL_HASH a9a7ed34737c81fa chunks 133262 V1 14650fb0739d0383 chunks 0 | wav a647bf169c08d8e0 | fails 0
+elements-handover | EL_HASH ef4c6b042ad603f4 chunks 9429 V1 14650fb0739d0383 chunks 0 | wav 572718860b55f6b5 | fails 0
+elements-home | no-elements | wav d41d8cd98f00b204 | fails 0
+elements-pops | EL_HASH a2fbe728a4e6ba5b chunks 18019 V1 14650fb0739d0383 chunks 0 | wav 9dec75ae638cb252 | fails 0
+elements-presets | EL_HASH 6813dd8a9ccc1cf6 chunks 32119 V1 14650fb0739d0383 chunks 0 | wav 72d642cd6c291326 | fails 0
+elements-solo | EL_HASH 907bafa3aac9828c chunks 423885 V1 14650fb0739d0383 chunks 0 | wav 3b11a377e9ee04ea | fails 0
+elements-stress | EL_HASH 7786e9a7ff3264c5 chunks 73844 V1 14650fb0739d0383 chunks 0 | wav 68df0b1053e9b3ca | fails 0
+elements | EL_HASH 748bb59244f506c9 chunks 14538 V1 14650fb0739d0383 chunks 0 | wav d5eab7b8f13e97eb | fails 0
+fm1-smoke | no-elements | wav 2514c002b6907ea2 | fails 0
+four-voices | no-elements | wav 913c57697e1224a9 | fails 0
+glo | no-elements | wav d41d8cd98f00b204 | fails 0
+high-notes | no-elements | wav 555242b70d1f91e6 | fails 0
+home2 | no-elements | wav d41d8cd98f00b204 | fails 0
+idle-recovery | no-elements | wav 5084eb5d727e964c | fails 0
+lfo-chord | no-elements | wav b4e392c1a7ccdf99 | fails 0
+lfo4 | no-elements | wav d41d8cd98f00b204 | fails 0
+lfo_new | no-elements | wav d41d8cd98f00b204 | fails 0
+lfo_targets | no-elements | wav d41d8cd98f00b204 | fails 0
+new-resonators | no-elements | wav bb6e1f0e6e67b30a | fails 0
+octave | no-elements | wav d41d8cd98f00b204 | fails 0
+overlay | no-elements | wav d41d8cd98f00b204 | fails 0
+pops | no-elements | wav d41d8cd98f00b204 | fails 0
+reserve-recovery | no-elements | wav b23904def333dc96 | fails 0
+rings | no-elements | wav 4e1a232eaabeb8cf | fails 0
+seq | no-elements | wav 36db187c58779519 | fails 0
+seq_octave | no-elements | wav d41d8cd98f00b204 | fails 0
+settings | no-elements | wav d41d8cd98f00b204 | fails 0
+slide | no-elements | wav a776d207f21e12de | fails 0
+strum_sync | no-elements | wav d41d8cd98f00b204 | fails 0
+two-voices-high | no-elements | wav a4d2a09281a2f855 | fails 0
+uboot | no-elements | wav d41d8cd98f00b204 | fails 0
+usb-midi | EL_HASH 0bd7ef32797bf441 chunks 419 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+
+== 1.1 built -DELEMENTS_DUAL_CORE=0 (1.1S), before the last test-only edits: identical to 1.1:
+bank | no-elements | wav 295bab9a6cee1f68 | fails 0
+delay | no-elements | wav d41d8cd98f00b204 | fails 0
+delay_switch | no-elements | wav d41d8cd98f00b204 | fails 0
+effects | no-elements | wav 630ed0ad885b9f09 | fails 0
+elements-cpu | EL_HASH 97114472f7a49a57 chunks 10008 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+elements-cpu2 | EL_HASH 97114472f7a49a57 chunks 10008 V1 234730821037dd22 chunks 10008 | wav d41d8cd98f00b204 | fails 0
+elements-extra | EL_HASH 21686e417aa250f0 chunks 133262 V1 26679092248bc98c chunks 92137 | wav 9157b471ad22ffe8 | fails 0
+elements-handover | EL_HASH 0cf083e40665d444 chunks 9429 V1 8e5f9b088374e685 chunks 4203 | wav 572718860b55f6b5 | fails 0
+elements-presets | EL_HASH 6813dd8a9ccc1cf6 chunks 32119 V1 14650fb0739d0383 chunks 0 | wav 72d642cd6c291326 | fails 0
+elements-solo | EL_HASH e101069422fe651a chunks 423885 V1 4fa9489db5e6be92 chunks 42422 | wav b69301bee0b7aa33 | fails 0
+elements-stress | EL_HASH c2963e69c792a16e chunks 73844 V1 fe4721a3ded5937a chunks 57005 | wav 2c45b23f8852be73 | fails 0
+elements | EL_HASH 7fb8752a280559fa chunks 14538 V1 ec676708a7d1774f chunks 5689 | wav 83083f58f9365a66 | fails 0
+fm1-smoke | no-elements | wav 2514c002b6907ea2 | fails 0
+four-voices | no-elements | wav 913c57697e1224a9 | fails 0
+glo | no-elements | wav d41d8cd98f00b204 | fails 0
+high-notes | no-elements | wav 555242b70d1f91e6 | fails 0
+home2 | no-elements | wav d41d8cd98f00b204 | fails 0
+idle-recovery | no-elements | wav 5084eb5d727e964c | fails 0
+lfo-chord | no-elements | wav b4e392c1a7ccdf99 | fails 0
+lfo4 | no-elements | wav d41d8cd98f00b204 | fails 0
+lfo_new | no-elements | wav d41d8cd98f00b204 | fails 0
+lfo_targets | no-elements | wav d41d8cd98f00b204 | fails 0
+new-resonators | no-elements | wav bb6e1f0e6e67b30a | fails 0
+octave | no-elements | wav d41d8cd98f00b204 | fails 0
+overlay | no-elements | wav d41d8cd98f00b204 | fails 0
+pops | no-elements | wav d41d8cd98f00b204 | fails 0
+reserve-recovery | no-elements | wav b23904def333dc96 | fails 0
+rings | no-elements | wav 4e1a232eaabeb8cf | fails 0
+seq | no-elements | wav 36db187c58779519 | fails 0
+seq_octave | no-elements | wav d41d8cd98f00b204 | fails 0
+settings | no-elements | wav d41d8cd98f00b204 | fails 0
+slide | no-elements | wav a776d207f21e12de | fails 0
+strum_sync | no-elements | wav d41d8cd98f00b204 | fails 0
+two-voices-high | no-elements | wav a4d2a09281a2f855 | fails 0
+uboot | no-elements | wav d41d8cd98f00b204 | fails 0
+usb-midi | EL_HASH 1772a2dc7cffa07d chunks 419 V1 f58bfd8dd4038b63 chunks 233 | wav d41d8cd98f00b204 | fails 0

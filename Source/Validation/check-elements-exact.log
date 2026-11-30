@@ -1,35 +1,53 @@
-In file included from /tmp/elements-exact/base/lib/touch.c:6,
-                 from /tmp/elements-exact/base/host/plat_host.c:496:
-/tmp/elements-exact/base/lib/sense.c: In function ‘sense_pressure’:
-/tmp/elements-exact/base/lib/sense.c:228:33: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+In file included from /tmp/elements-exact/poly/base/lib/touch.c:6,
+                 from /tmp/elements-exact/poly/base/host/plat_host.c:496:
+/tmp/elements-exact/poly/base/lib/sense.c: In function ‘sense_pressure’:
+/tmp/elements-exact/poly/base/lib/sense.c:228:33: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
   228 |         rel = k->dland > k->d ? k->dland - k->d : 0u;
       |                                 ^~~~~~~~~~~~~~~
-/tmp/elements-exact/base/lib/sense.c:231:34: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+/tmp/elements-exact/poly/base/lib/sense.c:231:34: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
   231 |         rel = k->v > k->floor_ ? k->v - k->floor_ : 0u;
       |                                  ^~~~~~~~~~~~~~~~
-ok   elements-presets split-fuzz=0 6813dd8a9ccc1cf6 32119
-ok   elements-presets split-fuzz=1 6813dd8a9ccc1cf6 32119
-ok   elements-presets split-fuzz=2 6813dd8a9ccc1cf6 32119
-ok   elements-presets split-fuzz=3 6813dd8a9ccc1cf6 32119
-ok   elements-presets split-fuzz=4 6813dd8a9ccc1cf6 32119
-ok   elements split-fuzz=0 8a9759fca6efb042 14538
-ok   elements split-fuzz=1 8a9759fca6efb042 14538
-ok   elements split-fuzz=2 8a9759fca6efb042 14538
-ok   elements split-fuzz=3 8a9759fca6efb042 14538
-ok   elements split-fuzz=4 8a9759fca6efb042 14538
-ok   usb-midi split-fuzz=0 0bd7ef32797bf441 419
-ok   usb-midi split-fuzz=1 0bd7ef32797bf441 419
-ok   usb-midi split-fuzz=2 0bd7ef32797bf441 419
-ok   usb-midi split-fuzz=3 0bd7ef32797bf441 419
-ok   usb-midi split-fuzz=4 0bd7ef32797bf441 419
-ok   elements-stress split-fuzz=0 f8d1e184101e87e2 58101
-ok   elements-stress split-fuzz=1 f8d1e184101e87e2 58101
-ok   elements-stress split-fuzz=2 f8d1e184101e87e2 58101
-ok   elements-stress split-fuzz=3 f8d1e184101e87e2 58101
-ok   elements-stress split-fuzz=4 f8d1e184101e87e2 58101
-ok   elements-extra split-fuzz=0 f44d050a2e9697f3 133262
-ok   elements-extra split-fuzz=1 f44d050a2e9697f3 133262
-ok   elements-extra split-fuzz=2 f44d050a2e9697f3 133262
-ok   elements-extra split-fuzz=3 f44d050a2e9697f3 133262
-ok   elements-extra split-fuzz=4 f44d050a2e9697f3 133262
-Elements output bit-identical to TEST20.
+In file included from /tmp/elements-exact/mono/base/lib/touch.c:6,
+                 from /tmp/elements-exact/mono/base/host/plat_host.c:496:
+/tmp/elements-exact/mono/base/lib/sense.c: In function ‘sense_pressure’:
+/tmp/elements-exact/mono/base/lib/sense.c:228:33: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+  228 |         rel = k->dland > k->d ? k->dland - k->d : 0u;
+      |                                 ^~~~~~~~~~~~~~~
+/tmp/elements-exact/mono/base/lib/sense.c:231:34: warning: operand of ‘?:’ changes signedness from ‘int’ to ‘unsigned int’ due to unsignedness of other operand [-Wsign-compare]
+  231 |         rel = k->v > k->floor_ ? k->v - k->floor_ : 0u;
+      |                                  ^~~~~~~~~~~~~~~~
+ok   elements split-fuzz=0
+ok   elements split-fuzz=1
+ok   elements split-fuzz=2
+ok   elements-cpu split-fuzz=0
+ok   elements-cpu split-fuzz=1
+ok   elements-cpu split-fuzz=2
+ok   elements-cpu2 split-fuzz=0
+ok   elements-cpu2 split-fuzz=1
+ok   elements-cpu2 split-fuzz=2
+ok   elements-extra split-fuzz=0
+ok   elements-extra split-fuzz=1
+ok   elements-extra split-fuzz=2
+ok   elements-handover split-fuzz=0
+ok   elements-handover split-fuzz=1
+ok   elements-handover split-fuzz=2
+ok   elements-kept split-fuzz=0
+ok   elements-kept split-fuzz=1
+ok   elements-kept split-fuzz=2
+ok   elements-kept one voice == 1.0 (df99e162842e70c5)
+ok   elements-pops split-fuzz=0
+ok   elements-pops split-fuzz=1
+ok   elements-pops split-fuzz=2
+ok   elements-presets split-fuzz=0
+ok   elements-presets split-fuzz=1
+ok   elements-presets split-fuzz=2
+ok   elements-solo split-fuzz=0
+ok   elements-solo split-fuzz=1
+ok   elements-solo split-fuzz=2
+ok   elements-stress split-fuzz=0
+ok   elements-stress split-fuzz=1
+ok   elements-stress split-fuzz=2
+ok   usb-midi split-fuzz=0
+ok   usb-midi split-fuzz=1
+ok   usb-midi split-fuzz=2
+Elements verified: both voices reproducible, and bit-identical to 1.0 on one voice.

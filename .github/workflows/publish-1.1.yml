@@ -1,0 +1,25 @@
+name: Publish 1.1 release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-1.1.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish 1.1 files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cd Firmware
+          sha256sum -c SHA256SUMS.txt
+          if ! gh release view 1.1 >/dev/null 2>&1; then
+            gh release create 1.1 --target "$GITHUB_SHA" --title "Resonate Elements 1.1" --latest --notes-file ../docs/1.1.md *.bin *.fwsc SHA256SUMS.txt
+          fi
+          gh release download 1.1 --dir "$RUNNER_TEMP/verify-1.1"
+          (cd "$RUNNER_TEMP/verify-1.1" && sha256sum -c "$GITHUB_WORKSPACE/Firmware/SHA256SUMS.txt")

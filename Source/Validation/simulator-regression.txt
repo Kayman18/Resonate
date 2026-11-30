@@ -1,41 +1,45 @@
-host simulator regression, TEST22
-ok   bank.txt
-ok   delay.txt
-ok   delay_switch.txt
-ok   effects.txt
-ok   elements-extra.txt
-ok   elements-presets.txt
-ok   elements-stress.txt
-ok   elements.txt
-ok   fm1-smoke.txt
-ok   four-voices.txt
-ok   glo.txt
-ok   high-notes.txt
-ok   home2.txt
-ok   idle-recovery.txt
-ok   lfo-chord.txt
-ok   lfo4.txt
-ok   lfo_new.txt
-ok   lfo_targets.txt
-ok   new-resonators.txt
-ok   octave.txt
-ok   overlay.txt
-ok   pops.txt
-ok   reserve-recovery.txt
-ok   rings.txt
-ok   seq.txt
-ok   seq_octave.txt
-ok   settings.txt
-ok   slide.txt
-ok   strum_sync.txt
-ok   two-voices-high.txt
-ok   uboot.txt
-ok   usb-midi.txt
+1.1 as released: per script, Elements float hash per voice, md5 of WAVs, failed expectations.
+bank | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav 295bab9a6cee1f68 | fails 0
+delay | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+delay_switch | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+effects | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav 630ed0ad885b9f09 | fails 0
+elements-cpu | EL_HASH 5568c3e2a33304d3 chunks 10008 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+elements-cpu2 | EL_HASH 5568c3e2a33304d3 chunks 10008 V1 6d9b00d93d059d0e chunks 10008 | wav d41d8cd98f00b204 | fails 0
+elements-extra | EL_HASH 310b6c0f0911652f chunks 133262 V1 ab2afd17b4f636b0 chunks 92601 | wav 004eab6bd2321260 | fails 0
+elements-handover | EL_HASH 6c7d4d1c03344ca2 chunks 9429 V1 71bfd958a02fae46 chunks 4203 | wav 64952b4bf698ce57 | fails 0
+elements-home | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+elements-kept | EL_HASH 8794059098823bfb chunks 171318 V1 97cb135a54038fb9 chunks 41888 | wav 37dc1648707073af | fails 0
+elements-pops | EL_HASH 58eaf7aa092f9be6 chunks 18019 V1 93187e08a50fe2bb chunks 8011 | wav 4e11324779c7e5d8 | fails 0
+elements-presets | EL_HASH 4168520a0f0d1cab chunks 48167 V1 14650fb0739d0383 chunks 0 | wav f211e0fac19d260b | fails 0
+elements-solo | EL_HASH a9a9f612fe31fac2 chunks 423885 V1 252c23b685fb9121 chunks 84798 | wav e4f62d3b1afc5440 | fails 0
+elements-stress | EL_HASH 53f458e53763abcb chunks 58101 V1 ae7bb25362d96c5b chunks 38708 | wav afe0c893bae07453 | fails 0
+elements | EL_HASH f531890ced62ba5c chunks 14840 V1 42a6ce31e6edae42 chunks 5039 | wav df9fc4135429dae8 | fails 0
+fm1-smoke | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav 2514c002b6907ea2 | fails 0
+four-voices | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav 913c57697e1224a9 | fails 0
+glo | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+high-notes | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav 555242b70d1f91e6 | fails 0
+home2 | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+idle-recovery | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav 5084eb5d727e964c | fails 0
+lfo-chord | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav b4e392c1a7ccdf99 | fails 0
+lfo4 | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+lfo_new | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+lfo_targets | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+new-resonators | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav bb6e1f0e6e67b30a | fails 0
+octave | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+overlay | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+pops | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+reserve-recovery | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav b23904def333dc96 | fails 0
+rings | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav 4e1a232eaabeb8cf | fails 0
+seq | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav 36db187c58779519 | fails 0
+seq_octave | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+settings | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+slide | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav a776d207f21e12de | fails 0
+strum_sync | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+two-voices-high | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav a4d2a09281a2f855 | fails 0
+uboot | EL_HASH 14650fb0739d0383 chunks 0 V1 14650fb0739d0383 chunks 0 | wav d41d8cd98f00b204 | fails 0
+usb-midi | EL_HASH f9e77caa810297a1 chunks 419 V1 0323866c90d4964c chunks 233 | wav d41d8cd98f00b204 | fails 0
 
-sequencer, Sloth, delay and resource tests
-all sequencer tests passed
-sloth_test: ok
-Sweep Echo  dry-vs-wet rms diff   369.8   peak  3515   ok
-Ping Pong   dry-vs-wet rms diff   435.8   peak  3250   ok
-first echo 357.0 ms after the note (want 357)
-PASS exact compiled Elements sample/table values match the external flash bank
+elements-kept, 1.0 engine vs 1.1 built -DEL_POLY=0:
+/tmp/rsr/a/summary.txt:elements-kept | EL_HASH df99e162842e70c5 chunks 171318 | wav 927afe5f830c0eaa | fails 0
+/tmp/rsr/cmono/summary.txt:elements-kept | EL_HASH df99e162842e70c5 chunks 171318 V1 14650fb0739d0383 chunks 0 | wav 927afe5f830c0eaa | fails 0
+70 Surface/Rings WAV captures compared with the pre-preset-change build: 0 differ.

@@ -1,0 +1,9 @@
+master 4096
+spin PRESET 28
+expect model 6
+midi USB 90 30 7f
+midi USB 90 37 7f
+wait 4000
+midi USB 80 30 00
+midi USB 80 37 00
+wait 1000

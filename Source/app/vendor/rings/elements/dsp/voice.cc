@@ -34,6 +34,7 @@
 #include <algorithm>
 
 #include "stmlib/utils/random.h"
+#include "elements/dsp/rng.h"
 
 extern "C" {
 #include "../../../../dual_core.h"
@@ -52,7 +53,17 @@ namespace elements {
 using namespace std;
 using namespace stmlib;
 
+void Voice::set_rng(uint32_t* state) {
+  rng_ = state;
+  bow_.set_rng(state);
+  blow_.set_rng(state);
+  strike_.set_rng(state);
+  for (size_t i = 0; i < kNumStrings; ++i) string_[i].set_rng(state);
+}
+
 void Voice::Init() {
+  rng_ = NULL;
+  cpu1_ = false;
   envelope_.Init();
   bow_.Init();
   blow_.Init();
@@ -80,8 +91,10 @@ void Voice::Init() {
 
 void Voice::ResetResonator() {
   resonator_.Init();
+  resonator_.set_cpu1(cpu1_);
   for (size_t i = 0; i < kNumStrings; ++i) {
     string_[i].Init(true);
+    string_[i].set_rng(rng_);
   }
   dc_blocker_.Init(1.0f - 10.0f / kSampleRate);
   resonator_.set_resolution(52);  // Runs with 56 extremely tightly.
@@ -266,7 +279,7 @@ void Voice::Process(
         string_[i].set_dispersion(b < 0.5f ? 0.0f : (b - 0.5f) * -0.4f);
       }
     }
-    if (ELEMENTS_DUAL_CORE && num_notes == kNumStrings && size <= kMaxBlockSize) {
+    if (ELEMENTS_DUAL_CORE && cpu1_ && num_notes == kNumStrings && size <= kMaxBlockSize) {
       ProcessStrings(raw, center, sides, size);
     } else {
       for (size_t i = 0; i < num_notes; ++i) {
@@ -300,23 +313,30 @@ void Voice::Process(
 // ---------------------------------------------------------------------------
 namespace {
 const size_t kLocalStrings = 3;
-struct StringJob {
-  String* strings;
+// TEST22: what CPU0 writes and what CPU1 writes on separate cache lines.
+struct alignas(64) StringJobOut {
+  float out[kNumStrings - kLocalStrings][kMaxBlockSize];
+  float aux[kNumStrings - kLocalStrings][kMaxBlockSize];
+  uint32_t rng;
+};
+struct alignas(64) StringJob {
+  String* strings[kNumStrings - kLocalStrings];
   const float* in;
   size_t size;
   uint32_t rng;
-  float out[kNumStrings - kLocalStrings][kMaxBlockSize];
-  float aux[kNumStrings - kLocalStrings][kMaxBlockSize];
+  StringJobOut* result;
 };
-StringJob string_job __attribute__((aligned(64)));
+StringJob string_job;
+StringJobOut string_result;
 
 void StringRemote(void* argument) {
-  StringJob& j = *static_cast<StringJob*>(argument);
+  const StringJob& j = *static_cast<const StringJob*>(argument);
+  StringJobOut& o = *j.result;
   uint32_t rng = j.rng;
   for (size_t k = 0; k < kNumStrings - kLocalStrings; ++k) {
-    j.strings[kLocalStrings + k].Process(j.in, j.out[k], j.aux[k], j.size, &rng, false);
+    j.strings[k]->Process(j.in, o.out[k], o.aux[k], j.size, &rng, false);
   }
-  j.rng = rng;
+  o.rng = rng;
 }
 
 inline uint32_t AdvanceRandom(uint32_t state, size_t draws) {
@@ -330,11 +350,15 @@ void Voice::ProcessStrings(
     float* center,
     float* sides,
     size_t size) {
-  uint32_t rng = Random::state();
+  uint32_t rng = rng_ ? *rng_ : stmlib::Random::state();
   size_t draws = 0;
   for (size_t i = 0; i < kLocalStrings; ++i) draws += string_[i].RandomDraws(size);
   StringJob& j = string_job;
-  j.strings = string_;
+  StringJobOut& o = string_result;
+  for (size_t k = 0; k < kNumStrings - kLocalStrings; ++k) {
+    j.strings[k] = &string_[kLocalStrings + k];
+  }
+  j.result = &o;
   j.in = raw;
   j.size = size;
   j.rng = AdvanceRandom(rng, draws);
@@ -353,13 +377,13 @@ void Voice::ProcessStrings(
   if (!submitted || dc_wait()) {
     for (size_t k = 0; k < kNumStrings - kLocalStrings; ++k) {
       for (size_t t = 0; t < size; ++t) {
-        center[t] += j.out[k][t];
-        sides[t] += j.aux[k][t];
+        center[t] += o.out[k][t];
+        sides[t] += o.aux[k][t];
       }
     }
-    rng = j.rng;
+    rng = o.rng;
   }
-  Random::Seed(rng);
+  if (rng_) *rng_ = rng; else stmlib::Random::Seed(rng);
 }
 
 }  // namespace elements

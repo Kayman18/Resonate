@@ -1,0 +1,131 @@
+# The four Elements presets kept from 1.0 (Steel String, Glass Needles, Soft Cello, Chord Lantern), one note at a time:
+# with Elements built on one voice (-DEL_POLY=0) this must be bit-identical to 1.0 (tests/check-elements-exact.sh).
+master 4096
+spin PRESET 27
+expect model 6
+expect fx_mix 0
+wav kept-0.wav
+midi USB 90 30 64
+wait 700
+turn K1 3 10
+wait 200
+midi USB e0 00 50
+wait 200
+midi USB e0 00 40
+midi USB 80 30 00
+wait 6000
+midi USB 90 3c 64
+wait 700
+turn K1 3 10
+wait 200
+midi USB e0 00 50
+wait 200
+midi USB e0 00 40
+midi USB 80 3c 00
+wait 6000
+midi USB 90 48 64
+wait 700
+turn K1 3 10
+wait 200
+midi USB e0 00 50
+wait 200
+midi USB e0 00 40
+midi USB 80 48 00
+wait 6000
+wavstop
+spin PRESET 2
+expect model 6
+expect fx_mix 0
+wav kept-1.wav
+midi USB 90 30 64
+wait 700
+turn K1 3 10
+wait 200
+midi USB e0 00 50
+wait 200
+midi USB e0 00 40
+midi USB 80 30 00
+wait 6000
+midi USB 90 3c 64
+wait 700
+turn K1 3 10
+wait 200
+midi USB e0 00 50
+wait 200
+midi USB e0 00 40
+midi USB 80 3c 00
+wait 6000
+midi USB 90 48 64
+wait 700
+turn K1 3 10
+wait 200
+midi USB e0 00 50
+wait 200
+midi USB e0 00 40
+midi USB 80 48 00
+wait 6000
+wavstop
+spin PRESET 2
+expect model 6
+expect fx_mix 0
+wav kept-2.wav
+midi USB 90 30 64
+wait 700
+turn K1 3 10
+wait 200
+midi USB e0 00 50
+wait 200
+midi USB e0 00 40
+midi USB 80 30 00
+wait 6000
+midi USB 90 3c 64
+wait 700
+turn K1 3 10
+wait 200
+midi USB e0 00 50
+wait 200
+midi USB e0 00 40
+midi USB 80 3c 00
+wait 6000
+midi USB 90 48 64
+wait 700
+turn K1 3 10
+wait 200
+midi USB e0 00 50
+wait 200
+midi USB e0 00 40
+midi USB 80 48 00
+wait 6000
+wavstop
+spin PRESET 1
+expect model 6
+expect fx_mix 0
+wav kept-3.wav
+midi USB 90 30 64
+wait 700
+turn K1 3 10
+wait 200
+midi USB e0 00 50
+wait 200
+midi USB e0 00 40
+midi USB 80 30 00
+wait 6000
+midi USB 90 3c 64
+wait 700
+turn K1 3 10
+wait 200
+midi USB e0 00 50
+wait 200
+midi USB e0 00 40
+midi USB 80 3c 00
+wait 6000
+midi USB 90 48 64
+wait 700
+turn K1 3 10
+wait 200
+midi USB e0 00 50
+wait 200
+midi USB e0 00 40
+midi USB 80 48 00
+wait 6000
+wavstop

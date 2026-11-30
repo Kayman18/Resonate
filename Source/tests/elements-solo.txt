@@ -1,0 +1,232 @@
+master 4096
+spin PRESET 24
+expect model 6
+wav solo-24.wav
+midi USB 90 30 7f
+wait 400
+turn K3 10 10
+wait 300
+midi USB e0 4e 30
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 30 00
+wait 9000
+midi USB 90 24 64
+wait 400
+turn K3 13 10
+wait 300
+midi USB e0 54 2f
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 24 00
+wait 9000
+wavstop
+spin PRESET 1
+wav solo-25.wav
+midi USB 90 30 64
+wait 400
+turn K2 5 10
+wait 300
+midi USB e0 1b 17
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 30 00
+wait 9000
+midi USB 90 24 64
+wait 400
+turn K3 10 10
+wait 300
+midi USB e0 28 28
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 24 00
+wait 9000
+wavstop
+spin PRESET 1
+wav solo-26.wav
+midi USB 90 30 64
+wait 400
+turn K3 -3 10
+wait 300
+midi USB e0 10 09
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 30 00
+wait 9000
+midi USB 90 24 64
+wait 400
+turn K1 -15 10
+wait 300
+midi USB e0 62 76
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 24 00
+wait 9000
+wavstop
+spin PRESET 1
+wav solo-27.wav
+midi USB 90 30 7f
+wait 400
+turn K2 -11 10
+wait 300
+midi USB e0 68 3b
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 30 00
+wait 9000
+midi USB 90 24 7f
+wait 400
+turn K2 -13 10
+wait 300
+midi USB e0 60 15
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 24 00
+wait 9000
+wavstop
+spin PRESET 1
+wav solo-28.wav
+midi USB 90 30 7f
+wait 400
+turn K3 9 10
+wait 300
+midi USB e0 26 15
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 30 00
+wait 9000
+midi USB 90 24 7f
+wait 400
+turn K2 -11 10
+wait 300
+midi USB e0 7f 49
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 24 00
+wait 9000
+wavstop
+spin PRESET 1
+wav solo-29.wav
+midi USB 90 30 64
+wait 400
+turn K1 -9 10
+wait 300
+midi USB e0 4c 1b
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 30 00
+wait 9000
+midi USB 90 24 7f
+wait 400
+turn K2 -3 10
+wait 300
+midi USB e0 11 00
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 24 00
+wait 9000
+wavstop
+spin PRESET 1
+wav solo-30.wav
+midi USB 90 30 64
+wait 400
+turn K1 -10 10
+wait 300
+midi USB e0 0f 60
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 30 00
+wait 9000
+midi USB 90 24 7f
+wait 400
+turn K2 -12 10
+wait 300
+midi USB e0 68 32
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 24 00
+wait 9000
+wavstop
+spin PRESET 1
+wav solo-31.wav
+midi USB 90 30 7f
+wait 400
+turn K2 -7 10
+wait 300
+midi USB e0 12 55
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 30 00
+wait 9000
+midi USB 90 24 64
+wait 400
+turn K2 -5 10
+wait 300
+midi USB e0 09 3f
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 24 00
+wait 9000
+wavstop
+spin PRESET 1
+wav solo-32.wav
+midi USB 90 30 64
+wait 400
+turn K1 -10 10
+wait 300
+midi USB e0 50 7c
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 30 00
+wait 9000
+midi USB 90 24 64
+wait 400
+turn K3 -10 10
+wait 300
+midi USB e0 68 30
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 24 00
+wait 9000
+wavstop
+spin PRESET 1
+wav solo-33.wav
+midi USB 90 30 64
+wait 400
+turn K2 4 10
+wait 300
+midi USB e0 0a 65
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 30 00
+wait 9000
+midi USB 90 24 7f
+wait 400
+turn K1 -7 10
+wait 300
+midi USB e0 6e 4d
+wait 400
+midi USB e0 00 40
+wait 400
+midi USB 80 24 00
+wait 9000
+wavstop

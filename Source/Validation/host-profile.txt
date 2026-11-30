@@ -1,0 +1,5 @@
+Host estimate only (callgrind instruction counts, x86-64), elements::Voice::Process over 5 s of Bronze Ritual.
+Not an FM1 measurement.
+
+  one note    413M = CPU0 244M + CPU1 169M   (as 1.0)
+  two notes   602M = CPU0 305M + CPU1 297M

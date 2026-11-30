@@ -1,13 +1,13 @@
-4 warnings generated.
-assets: pinned generated font and word headers
-loader: image 8236 B at 0x1c0a800, bss end 0x1c0f520
-loader: ota.bin 6952 B
-  ok    .ram_text: 929 insns, no calls
-  ok    no 64-bit multiply inlined beside a load
-  ok    Surface translated DSP uses software double helpers: ['__adddf3', '__cmpdf2', '__divdf3', '__eqdf2', '__extendsfdf2', '__gedf2']
-  ok    image 532296 B; RAM .data+.bss 94124 B of 98304; pool 338624 B of 344064
-  ok    register access: felucca-bsp only (device/, include/ and the app clean)
-parts    USB audio in, USB audio out, velocity and pressure  (not built in: Bluetooth MIDI, Bluetooth MIDI devices, WiFi)
-app      Source/app/build/surface.bin  532296 B
-loader   Source/app/build/loader/ota.bin  6952 B
-package  Source/app/build/surface-1.0.0.fwsc  610108 B, identity FM-1_15010000
+Clean build of Source/:
+  ok    image 535020 B; RAM .data+.bss 93340 B of 98304; pool 339136 B of 344064
+package  /tmp/rk/app/build/surface-1.1.0.fwsc  610108 B, identity FM-1_15010100
+1.1S:
+  ok    image 529060 B; RAM .data+.bss 92764 B of 98304; pool 339136 B of 344064
+
+94ed48b1589fa38ce2dae6b059c23870b4b63840d7ed0a1abddc29634fedb13a  Resonate-Elements-1.1-M-Flasher.bin
+ba941d48786dec18c8a2bb8b00b8ab8326bb27b05be14a3cceee4fe32c9527ca  Resonate-Elements-1.1.fwsc
+e76cc197574b579ac3359ce5169b14494f890ea5905db630deae378d3756f280  Resonate-Elements-1.1S.fwsc
+
+FM-1_15010100: updater CRCs, application CRCs, loader and 535020 linked app bytes verified
+
+This tree at the 1.0 commit rebuilds the published 1.0 FWSC byte for byte.

@@ -315,7 +315,7 @@ midi USB 80 40 00
 wait 300
 wavstop
 tap REC
-spin K2 11
+spin K2 16
 expect preset 0
 spin K1 -2
 expect preset 20

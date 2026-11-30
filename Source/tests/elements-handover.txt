@@ -1,0 +1,56 @@
+master 4096
+wav surf-before.wav
+midi USB 90 3c 64
+midi USB 90 40 64
+midi USB 90 43 64
+midi USB 90 47 64
+wait 1200
+expect active_voices 4
+expect dsp_faults 0
+midi USB 80 3c 00
+midi USB 80 40 00
+midi USB 80 43 00
+midi USB 80 47 00
+wait 1500
+wavstop
+spin PRESET 24
+expect model 6
+midi USB 90 30 7f
+wait 600
+midi USB 90 37 7f
+wait 600
+midi USB 80 30 00
+midi USB 80 37 00
+wait 1500
+midi USB b0 7b 00
+spin PRESET -24
+expect model 0
+wav surf-after.wav
+midi USB 90 3c 64
+midi USB 90 40 64
+midi USB 90 43 64
+midi USB 90 47 64
+wait 1200
+expect active_voices 4
+expect dsp_faults 0
+midi USB 80 3c 00
+midi USB 80 40 00
+midi USB 80 43 00
+midi USB 80 47 00
+wait 1500
+wavstop
+spin PRESET 8
+wav rings-after.wav
+midi USB 90 34 64
+wait 900
+midi USB 80 34 00
+wait 900
+wavstop
+spin PRESET 16
+expect model 6
+wav elements-again.wav
+midi USB 90 3c 7f
+wait 800
+midi USB 80 3c 00
+wait 1200
+wavstop

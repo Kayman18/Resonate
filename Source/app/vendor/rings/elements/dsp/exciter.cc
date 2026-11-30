@@ -42,6 +42,7 @@ using namespace std;
 using namespace stmlib;
 
 void Exciter::Init() {
+  rng_state_ = NULL;  // TEST22: voice 0 draws from stmlib::Random
   set_model(EXCITER_MODEL_MALLET);
   set_parameter(0.0f);
   set_timbre(0.99f);
@@ -99,7 +100,7 @@ void Exciter::ProcessGranularSamplePlayer(
     float b = static_cast<float>(base[phase_integral + 1]);
     *out++ = (a + (b - a) * phase_fractional) / 32768.0f;
     phase += phase_increment;
-    if (Random::GetWord() < restart_prob) {
+    if (RandomWord() < restart_prob) {
       phase = restart_point;
     }
   }
@@ -225,12 +226,12 @@ void Exciter::ProcessParticles(
       if (delay_ == 0) {
         float amount = RandomSample();
         amount = 1.05f + 0.5f * amount * amount;
-        if (Random::GetWord() > up_probability) {
+        if (RandomWord() > up_probability) {
           particle_state_ *= amount;
           if (particle_state_ >= (particle_range_ + 0.25f)) {
             particle_state_ = particle_range_ + 0.25f;
           }
-        } else if (Random::GetWord() < down_probability) {
+        } else if (RandomWord() < down_probability) {
           particle_state_ /= amount;
           if (particle_state_ <= 0.02f) {
             particle_state_ = 0.02f;
