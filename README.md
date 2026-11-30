@@ -11,7 +11,7 @@ Resonate is a physical-modeling instrument with 39 factory sounds. Play a four-v
 - **Effects and instrument editing.** FX now reaches the shared chorus, delay and reverb on Elements. HOME cycles Model → Model 2 → Bow → Strike → Setup. EDIT switches between the two Model pages. The dedicated Blow page has been removed.
 - **Startup and diagnostics.** Power-on opens the instrument directly. The POPS meter compares abrupt jumps with the recent signal level so bright sustained notes are less likely to register as clicks.
 
-Elements currently ignores Global Tune. The [technical notes](Source/README.md) cover voice allocation, preset measurements and hardware tests still outstanding. [1.0 release](https://github.com/Kayman18/Resonate/releases/tag/1.0)
+Elements currently ignores Global Tune.
 
 ## Install on the FM-1
 
